@@ -1,8 +1,19 @@
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
 import { FadeIn, FadeInStagger, FadeInStaggerItem } from "../components/FadeIn";
+import type { SanityImageSource } from "@sanity/image-url";
+import { sanityFetch } from "@/sanity/lib/client";
+import { urlFor } from "@/sanity/lib/image";
+import { collaboratorsQuery, peopleQuery } from "@/sanity/lib/queries";
 
-const team = [
+type Person = {
+  name: string;
+  role?: string;
+  bio?: string;
+  photo?: SanityImageSource;
+};
+
+const fallbackTeam: Person[] = [
   {
     name: "Kim Minjae",
     role: "Director",
@@ -35,7 +46,7 @@ const team = [
   },
 ];
 
-const collaborators = [
+const fallbackCollaborators: string[] = [
   "Seoul National University",
   "KAIST",
   "Seoul Museum of Art",
@@ -44,7 +55,12 @@ const collaborators = [
   "Hyundai Motor Company",
 ];
 
-export default function PeoplePage() {
+export default async function PeoplePage() {
+  const [team, collaborators] = await Promise.all([
+    sanityFetch<Person[]>(peopleQuery, fallbackTeam),
+    sanityFetch<string[]>(collaboratorsQuery, fallbackCollaborators),
+  ]);
+
   return (
     <div className="min-h-screen bg-[var(--background)]">
       <Header />
@@ -71,7 +87,16 @@ export default function PeoplePage() {
             <FadeInStagger className="grid gap-16 sm:grid-cols-2 lg:grid-cols-3">
               {team.map((person) => (
                 <FadeInStaggerItem key={person.name}>
-                  <div className="aspect-[3/4] bg-[var(--border)] mb-6" />
+                  <div className="aspect-[3/4] bg-[var(--border)] mb-6 overflow-hidden">
+                    {person.photo && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={urlFor(person.photo).width(900).height(1200).fit("crop").auto("format").url()}
+                        alt={person.name}
+                        className="h-full w-full object-cover"
+                      />
+                    )}
+                  </div>
                   <h2 className="text-lg font-normal">{person.name}</h2>
                   <p className="mt-1 font-mono text-xs text-[var(--muted)]">
                     {person.role}

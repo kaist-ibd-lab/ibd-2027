@@ -1,8 +1,17 @@
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
 import { FadeIn, FadeInStagger, FadeInStaggerItem } from "../components/FadeIn";
+import { sanityFetch } from "@/sanity/lib/client";
+import { researchQuery } from "@/sanity/lib/queries";
 
-const research = [
+type ResearchItem = {
+  title: string;
+  description?: string;
+  year?: string;
+  status?: string;
+};
+
+const fallbackResearch: ResearchItem[] = [
   {
     title: "Data Narratives",
     description:
@@ -40,7 +49,9 @@ const research = [
   },
 ];
 
-export default function ResearchPage() {
+export default async function ResearchPage() {
+  const research = await sanityFetch<ResearchItem[]>(researchQuery, fallbackResearch);
+
   return (
     <div className="min-h-screen bg-[var(--background)]">
       <Header />

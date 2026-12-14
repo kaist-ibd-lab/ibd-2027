@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
 import { FadeIn, FadeInStagger, FadeInStaggerItem } from "./components/FadeIn";
+import { ColorTransitionSection } from "./components/ColorTransitionSection";
 
 const news = [
   {
@@ -74,7 +75,10 @@ export default function Home() {
         </section>
 
         {/* Intro Section */}
-        <section id="intro" className="h-screen flex justify-center items-end">
+        <ColorTransitionSection
+          id="intro"
+          className="h-screen flex justify-center items-end"
+        >
           <div className="px-6 py-24">
             <div className="grid gap-12 md:grid-cols-3">
               <div className="md:col-span-1"></div>
@@ -85,24 +89,24 @@ export default function Home() {
                       Research Areas
                     </div>
                   </FadeInStaggerItem>
-                  <div className="border-l-2 pl-6">
+                  <div className="border-l-2 border-[var(--foreground)] pl-6">
                     <FadeInStaggerItem>
-                      <h3 className="font-medium text-[8vw] lg:text-[5vw] leading-none">
+                      <h3 className="font-medium text-[8vw] lg:text-[5vw] leading-[1.1]">
                         Computational Design
                       </h3>
                     </FadeInStaggerItem>
                     <FadeInStaggerItem>
-                      <h3 className="font-medium text-[8vw] lg:text-[5vw] leading-none">
+                      <h3 className="font-medium text-[8vw] lg:text-[5vw] leading-[1.1]">
                         AI in Design
                       </h3>
                     </FadeInStaggerItem>
                     <FadeInStaggerItem>
-                      <h3 className="font-medium text-[8vw] lg:text-[5vw] leading-none">
+                      <h3 className="font-medium text-[8vw] lg:text-[5vw] leading-[1.1]">
                         HCI
                       </h3>
                     </FadeInStaggerItem>
                     <FadeInStaggerItem>
-                      <h3 className="font-medium text-[8vw] lg:text-[5vw] leading-none">
+                      <h3 className="font-medium text-[8vw] lg:text-[5vw] leading-[1.1]">
                         Smart Cities
                       </h3>
                     </FadeInStaggerItem>
@@ -111,10 +115,17 @@ export default function Home() {
               </div>
             </div>
           </div>
-        </section>
+        </ColorTransitionSection>
 
         {/* Latest News Section */}
-        <section id="news" className="h-screen px-6 flex flex-col justify-end">
+        <ColorTransitionSection
+          id="news"
+          className="h-screen px-6 flex flex-col justify-end snap-start"
+          startBg="#1a1a1a"
+          endBg="#e6e6e6"
+          startText="#e6e6e6"
+          endText="#1a1a1a"
+        >
           <FadeIn>
             <div className="font-medium text-[8vw] lg:text-[5vw] leading-none mb-4">
               Latest News
@@ -134,7 +145,7 @@ export default function Home() {
               </FadeInStaggerItem>
             ))}
           </FadeInStagger>
-        </section>
+        </ColorTransitionSection>
 
         {/* About Section */}
         <section id="about" className="h-screen flex items-center">

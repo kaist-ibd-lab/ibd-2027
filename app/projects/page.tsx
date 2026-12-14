@@ -1,8 +1,20 @@
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
 import { FadeIn, FadeInStagger, FadeInStaggerItem } from "../components/FadeIn";
+import type { SanityImageSource } from "@sanity/image-url";
+import { sanityFetch } from "@/sanity/lib/client";
+import { urlFor } from "@/sanity/lib/image";
+import { projectsQuery } from "@/sanity/lib/queries";
 
-const projects = [
+type Project = {
+  title: string;
+  category?: string;
+  year?: string;
+  description?: string;
+  image?: SanityImageSource;
+};
+
+const fallbackProjects: Project[] = [
   {
     title: "Seoul Urban Data Archive",
     category: "Data Visualization",
@@ -53,7 +65,9 @@ const projects = [
   },
 ];
 
-export default function ProjectsPage() {
+export default async function ProjectsPage() {
+  const projects = await sanityFetch<Project[]>(projectsQuery, fallbackProjects);
+
   return (
     <div className="min-h-screen bg-[var(--background)]">
       <Header />
@@ -78,7 +92,16 @@ export default function ProjectsPage() {
                   key={project.title}
                   className="group cursor-pointer"
                 >
-                  <div className="aspect-[4/3] bg-[var(--border)] mb-6 transition-colors group-hover:bg-[#d8d8d8]" />
+                  <div className="aspect-[4/3] bg-[var(--border)] mb-6 overflow-hidden transition-colors group-hover:bg-[#d8d8d8]">
+                    {project.image && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={urlFor(project.image).width(1200).height(900).fit("crop").auto("format").url()}
+                        alt={project.title}
+                        className="h-full w-full object-cover"
+                      />
+                    )}
+                  </div>
                   <div className="flex items-start justify-between gap-4">
                     <div>
                       <h2 className="text-lg font-normal group-hover:underline underline-offset-4">
