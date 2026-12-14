@@ -3,31 +3,12 @@ import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
 import { FadeIn, FadeInStagger, FadeInStaggerItem } from "./components/FadeIn";
 import { ColorTransitionSection } from "./components/ColorTransitionSection";
+import { sanityFetch } from "@/sanity/lib/client";
+import { urlFor } from "@/sanity/lib/image";
+import { latestPostsQuery, siteSettingsQuery } from "@/sanity/lib/queries";
+import type { Post, SiteSettings } from "@/sanity/lib/types";
 
-const news = [
-  {
-    title:
-      "Dr. Kyung Hoon Hyun has been selected as a member of the Young Korean Academy of Science and Technology (YKAST)",
-    description:
-      "Information Landscapes opens at SeMA, exploring urban data through visual narratives.",
-    date: "2024.12.15",
-    category: "Exhibition",
-  },
-  {
-    title: "New Research Partnership with KAIST",
-    description:
-      "Collaborative research initiative on computational design methodologies.",
-    date: "2024.11.28",
-    category: "Research",
-  },
-  {
-    title: "Gibbeum Lee selected as a KAIST Jang Young-Sil Postdoctoral Fellow",
-    description:
-      "Seoul Urban Data Archive receives recognition at Korea Design Awards.",
-    date: "2024.10.05",
-    category: "Award",
-  },
-];
+const defaultResearchAreas = ["Computational Design", "Service Design", "HCI", "Smart Cities"];
 
 const researchPreview = [
   { title: "Data Narratives", year: "2024" },
@@ -47,14 +28,20 @@ const peoplePreview = [
   { name: "Choi Yuna", role: "Designer" },
 ];
 
-export default function Home() {
+export default async function Home() {
+  const [news, settings] = await Promise.all([
+    sanityFetch<Post[]>(latestPostsQuery, []),
+    sanityFetch<SiteSettings | null>(siteSettingsQuery, null),
+  ]);
+  const researchAreas = settings?.researchAreas?.length ? settings.researchAreas : defaultResearchAreas;
+
   return (
     <div className="min-h-screen bg-[var(--background)]">
       <Header />
 
-      <main className="pt-24">
+      <main>
         {/* Hero Section */}
-        <section className="flex flex-col justify-end w-full h-screen mx-auto px-6 py-24 md:px-8 md:py-32">
+        <section className="snap-start flex flex-col justify-end w-full h-screen mx-auto px-6 py-24 md:px-8 md:py-32">
           <div className="absolute top-0 right-0 pt-16 px-6">
             <FadeIn>
               <div className="font-medium text-[8vw] lg:text-[5vw] leading-none">
@@ -74,45 +61,58 @@ export default function Home() {
           </FadeIn>
         </section>
 
-        {/* Intro Section */}
+        {/* Intro: Quote + Research Areas + About */}
         <ColorTransitionSection
           id="intro"
-          className="h-screen flex justify-center items-end"
+          className="min-h-screen snap-start flex flex-col justify-between px-6 pt-24 pb-16"
         >
-          <div className="px-6 py-24">
-            <div className="grid gap-12 md:grid-cols-3">
-              <div className="md:col-span-1"></div>
-              <div className="md:col-span-2">
-                <FadeInStagger className="grid gap-x-8">
-                  <FadeInStaggerItem>
-                    <div className="font-medium text-[8vw] lg:text-[5vw] leading-none mb-[1em]">
-                      Research Areas
-                    </div>
-                  </FadeInStaggerItem>
-                  <div className="border-l-2 border-[var(--foreground)] pl-6">
-                    <FadeInStaggerItem>
-                      <h3 className="font-medium text-[8vw] lg:text-[5vw] leading-[1.1]">
-                        Computational Design
-                      </h3>
-                    </FadeInStaggerItem>
-                    <FadeInStaggerItem>
-                      <h3 className="font-medium text-[8vw] lg:text-[5vw] leading-[1.1]">
-                        AI in Design
-                      </h3>
-                    </FadeInStaggerItem>
-                    <FadeInStaggerItem>
-                      <h3 className="font-medium text-[8vw] lg:text-[5vw] leading-[1.1]">
-                        HCI
-                      </h3>
-                    </FadeInStaggerItem>
-                    <FadeInStaggerItem>
-                      <h3 className="font-medium text-[8vw] lg:text-[5vw] leading-[1.1]">
-                        Smart Cities
-                      </h3>
-                    </FadeInStaggerItem>
-                  </div>
-                </FadeInStagger>
+          <div>
+            <FadeIn>
+              <div className="font-medium text-[8vw] lg:text-[4vw] leading-none mb-4">
+                The essence of technology is by no means anything technological
               </div>
+            </FadeIn>
+            <FadeIn>
+              <div className="text-right font-medium text-[6vw] lg:text-[3vw] leading-none">
+                Martin Heidegger
+              </div>
+            </FadeIn>
+          </div>
+
+          <div className="mt-16 grid gap-12 md:grid-cols-3">
+            <FadeInStagger className="md:col-span-1">
+              <FadeInStaggerItem>
+                <div className="font-semibold text-lg mb-4">Research Areas</div>
+              </FadeInStaggerItem>
+              <div className="border-l-2 border-[var(--foreground)] pl-4">
+                {researchAreas.map((area) => (
+                  <FadeInStaggerItem key={area}>
+                    <h3 className="font-medium text-[6vw] md:text-[2.5vw] leading-[1.15]">
+                      {area}
+                    </h3>
+                  </FadeInStaggerItem>
+                ))}
+              </div>
+            </FadeInStagger>
+            <div className="md:col-span-2 text-lg font-semibold">
+              <FadeIn>
+                <p className="leading-relaxed">
+                  We focus on the Computational Design research field that aims
+                  to explore ways of juxtaposing computational approaches and
+                  applications with professional practice and theory in design.
+                  Therefore, the researchers are investigating to make the
+                  design environment more intelligent and easy to use through
+                  applying computational approaches such as artificial
+                  intelligence (AI) and human-computer interaction (HCI) on the
+                  basis of three related foundation fields: cognitive science,
+                  mathematics, and design theory. These explorations result in
+                  computer-based frameworks or systems contributing to the
+                  enhancement of calculability using algorithmic and/or
+                  heuristic computational methods. In other words, the IBD
+                  research focus is on &apos;computational culture&apos; as an
+                  extension of computational design.
+                </p>
+              </FadeIn>
             </div>
           </div>
         </ColorTransitionSection>
@@ -120,7 +120,7 @@ export default function Home() {
         {/* Latest News Section */}
         <ColorTransitionSection
           id="news"
-          className="h-screen px-6 flex flex-col justify-end snap-start"
+          className="h-screen px-6 pb-16 flex flex-col justify-end snap-start"
           startBg="#1a1a1a"
           endBg="#e6e6e6"
           startText="#e6e6e6"
@@ -133,62 +133,31 @@ export default function Home() {
           </FadeIn>
           <FadeInStagger className="flex gap-6">
             {news.map((item) => (
-              <FadeInStaggerItem
-                key={item.title}
-                className="group cursor-pointer"
-              >
-                <div className="w-[calc(33.3333vw-2rem)] bg-gray-300 p-4 aspect-square">
-                  <h3 className="word-wrap group-hover:underline underline-offset-4 font-semibold text-lg">
-                    {item.title}
-                  </h3>
+              <FadeInStaggerItem key={item._id} className="group">
+                <div className="relative w-[calc(33.3333vw-2rem)] aspect-square overflow-hidden bg-gray-300">
+                  {item.thumbnail && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={urlFor(item.thumbnail).width(900).height(900).fit("crop").auto("format").url()}
+                      alt=""
+                      className="absolute inset-0 h-full w-full object-cover"
+                    />
+                  )}
+                  <div className={`relative p-4 ${item.thumbnail ? "text-white bg-gradient-to-b from-black/50 to-transparent" : ""}`}>
+                    <p className="font-mono text-xs mb-1">{item.date?.replaceAll("-", ".")}</p>
+                    <h3 className="font-semibold text-lg group-hover:underline underline-offset-4">
+                      {item.title}
+                    </h3>
+                  </div>
                 </div>
               </FadeInStaggerItem>
             ))}
           </FadeInStagger>
         </ColorTransitionSection>
 
-        {/* About Section */}
-        <section id="about" className="h-screen flex items-center">
-          <div className="px-6">
-            <FadeIn>
-              <div className="font-medium text-[8vw] lg:text-[5vw] leading-none mb-4">
-                The essence of technology is by no means anything technological
-              </div>
-            </FadeIn>
-            <FadeIn>
-              <div className="text-right font-medium text-[8vw] lg:text-[5vw] leading-none mb-[1em]">
-                Martin Heidegger
-              </div>
-            </FadeIn>
-            <div className="grid md:grid-cols-3 font-semibold">
-              <div className="md:col-span-1 text-lg"></div>
-              <div className="md:col-span-2 text-lg">
-                <FadeIn>
-                  <p className="leading-relaxed">
-                    We focus on the Computational Design research field that
-                    aims to explore ways of juxtaposing computational approaches
-                    and applications with professional practice and theory in
-                    design. Therefore, the researchers are investigating to make
-                    the design environment more intelligent and easy to use
-                    through applying computational approaches such as artificial
-                    intelligence (AI) and human-computer interaction (HCI) on
-                    the basis of three related foundation fields: cognitive
-                    science, mathematics, and design theory. These explorations
-                    result in computer-based frameworks or systems contributing
-                    to the enhancement of calculability using algorithmic and/or
-                    heuristic computational methods. In other words, the IBD
-                    research focus is on 'computational culture' as an extension
-                    of computational design.
-                  </p>
-                </FadeIn>
-              </div>
-            </div>
-          </div>
-        </section>
-
         {/* Research Preview Section */}
-        <section id="research">
-          <div className="mx-auto max-w-6xl px-6 py-24 md:px-8">
+        <section id="research" className="min-h-screen snap-start flex items-center">
+          <div className="w-full mx-auto max-w-6xl px-6 py-24 md:px-8">
             <div className="grid gap-12 md:grid-cols-12">
               <FadeIn className="md:col-span-4">
                 <p className="font-mono text-xs tracking-wide uppercase text-[var(--muted)]">
@@ -223,8 +192,8 @@ export default function Home() {
         </section>
 
         {/* Projects Preview Section */}
-        <section id="projects">
-          <div className="mx-auto max-w-6xl px-6 py-24 md:px-8">
+        <section id="projects" className="min-h-screen snap-start flex items-center">
+          <div className="w-full mx-auto max-w-6xl px-6 py-24 md:px-8">
             <div className="grid gap-12 md:grid-cols-12">
               <FadeIn className="md:col-span-4">
                 <p className="font-mono text-xs tracking-wide uppercase text-[var(--muted)]">
@@ -260,8 +229,8 @@ export default function Home() {
         </section>
 
         {/* Contact Preview Section */}
-        <section id="contact">
-          <div className="mx-auto max-w-6xl px-6 py-24 md:px-8">
+        <section id="contact" className="min-h-screen snap-start flex items-center">
+          <div className="w-full mx-auto max-w-6xl px-6 py-24 md:px-8">
             <div className="grid gap-12 md:grid-cols-12">
               <FadeIn className="md:col-span-4">
                 <p className="font-mono text-xs tracking-wide uppercase text-[var(--muted)]">

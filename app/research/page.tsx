@@ -3,54 +3,19 @@ import { Footer } from "../components/Footer";
 import { FadeIn, FadeInStagger, FadeInStaggerItem } from "../components/FadeIn";
 import { sanityFetch } from "@/sanity/lib/client";
 import { researchQuery } from "@/sanity/lib/queries";
+import type { Research } from "@/sanity/lib/types";
 
-type ResearchItem = {
-  title: string;
-  description?: string;
-  year?: string;
-  status?: string;
-};
-
-const fallbackResearch: ResearchItem[] = [
-  {
-    title: "Data Narratives",
-    description:
-      "Exploring how information can be structured to reveal meaningful patterns and stories. This ongoing research investigates the intersection of data science and narrative design, examining how visual systems can make complex datasets accessible and meaningful to diverse audiences.",
-    year: "2024",
-    status: "Ongoing",
-  },
-  {
-    title: "Systems Thinking in Design",
-    description:
-      "Investigating the relationship between complex systems and visual representation. We examine how designers can adopt systems thinking methodologies to address interconnected challenges in information architecture and user experience.",
-    year: "2024",
-    status: "Ongoing",
-  },
-  {
-    title: "Typography as Information",
-    description:
-      "Examining the role of typographic systems in organizing and communicating data. This research explores how letterforms, spacing, and hierarchical arrangements can serve as information-bearing elements beyond their semantic content.",
-    year: "2023",
-    status: "Completed",
-  },
-  {
-    title: "Temporal Data Visualization",
-    description:
-      "Studying methods for representing time-based data in static and interactive formats. The research addresses challenges of scale, granularity, and human perception in temporal information design.",
-    year: "2023",
-    status: "Completed",
-  },
-  {
-    title: "Cartographic Abstraction",
-    description:
-      "Investigating levels of abstraction in map-based information design. This project explores how geographic data can be simplified, stylized, and transformed while maintaining navigational and informational utility.",
-    year: "2022",
-    status: "Completed",
-  },
-];
+function period(r: Research) {
+  const f = (d?: string) => (d ? d.replaceAll("-", ".") : "");
+  return [f(r.startDate), f(r.endDate)].filter(Boolean).join(" → ");
+}
 
 export default async function ResearchPage() {
-  const research = await sanityFetch<ResearchItem[]>(researchQuery, fallbackResearch);
+  const research = await sanityFetch<Research[]>(researchQuery, []);
+  const groups = (["Ongoing", "Finished"] as const).map((status) => ({
+    status,
+    items: research.filter((r) => r.status === status),
+  }));
 
   return (
     <div className="min-h-screen bg-[var(--background)]">
@@ -68,38 +33,40 @@ export default async function ResearchPage() {
           </FadeIn>
         </section>
 
-        <section className="border-t border-[var(--border)]">
-          <div className="mx-auto max-w-6xl px-6 py-24 md:px-8">
-            <FadeInStagger className="space-y-16">
-              {research.map((item, index) => (
-                <FadeInStaggerItem
-                  key={item.title}
-                  className="grid gap-8 md:grid-cols-12"
-                >
-                  <div className="md:col-span-3">
-                    <p className="font-mono text-xs text-[var(--muted)]">
-                      {item.year}
-                    </p>
-                    <p className="font-mono text-xs text-[var(--muted)] mt-1">
-                      {item.status}
-                    </p>
-                  </div>
-                  <div className="md:col-span-9">
-                    <h2 className="text-xl font-normal">{item.title}</h2>
-                    <p className="mt-4 text-base leading-relaxed text-[var(--muted)]">
-                      {item.description}
-                    </p>
-                  </div>
-                  {index < research.length - 1 && (
-                    <div className="md:col-span-12 mt-8">
-                      <div className="h-px bg-[var(--border)]" />
-                    </div>
-                  )}
-                </FadeInStaggerItem>
-              ))}
-            </FadeInStagger>
-          </div>
-        </section>
+        {groups.map(({ status, items }) =>
+          items.length === 0 ? null : (
+            <section key={status} className="border-t border-[var(--border)]">
+              <div className="mx-auto max-w-6xl px-6 py-24 md:px-8">
+                <FadeIn>
+                  <p className="font-mono text-xs tracking-wide uppercase text-[var(--muted)] mb-12">
+                    {status} <span className="ml-2">{items.length}</span>
+                  </p>
+                </FadeIn>
+                <FadeInStagger className="space-y-12">
+                  {items.map((item) => (
+                    <FadeInStaggerItem key={item._id} className="grid gap-4 md:grid-cols-12 md:gap-8">
+                      <div className="md:col-span-3 font-mono text-xs text-[var(--muted)] space-y-1">
+                        <p>{period(item)}</p>
+                        <p>{item.type}</p>
+                      </div>
+                      <div className="md:col-span-9">
+                        <h2 className="text-xl font-normal">{item.title}</h2>
+                        {item.funder && (
+                          <p className="mt-2 text-sm text-[var(--muted)]">{item.funder}</p>
+                        )}
+                        {item.keywords && item.keywords.length > 0 && (
+                          <p className="mt-3 font-mono text-xs text-[var(--muted)]">
+                            {item.keywords.join(" · ")}
+                          </p>
+                        )}
+                      </div>
+                    </FadeInStaggerItem>
+                  ))}
+                </FadeInStagger>
+              </div>
+            </section>
+          ),
+        )}
       </main>
 
       <Footer />

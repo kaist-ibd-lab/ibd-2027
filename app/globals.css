@@ -33,7 +33,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
   height: 100vh;
   overflow-y: scroll;
-  scroll-snap-type: y proximity;
+  scroll-snap-type: y mandatory;
 }
 
 ::selection {

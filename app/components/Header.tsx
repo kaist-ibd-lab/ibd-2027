@@ -3,11 +3,13 @@
 import Link from "next/link";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Logo } from "./Logo";
 
 const navItems = [
   { href: "/research", label: "Research" },
   { href: "/projects", label: "Projects" },
   { href: "/people", label: "People" },
+  { href: "/publications", label: "Publications" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -15,12 +17,10 @@ export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 font-semibold text-xs">
+    <header className="fixed top-0 left-0 right-0 z-50 font-semibold text-sm">
       <nav className="mx-auto flex items-center justify-between px-4 py-4 md:px-6">
-        <Link href="/" className="group">
-          <span className="">
-            IBD
-          </span>
+        <Link href="/" className="group" aria-label="IBD Lab home">
+          <Logo className="h-6 w-auto" />
         </Link>
 
         <ul className="hidden items-center gap-8 md:flex">
@@ -66,7 +66,7 @@ export function Header() {
                   <Link
                     href={item.href}
                     onClick={() => setIsMenuOpen(false)}
-                    className="block py-4 text-sm text-[var(--foreground)]"
+                    className="block py-4 text-base text-[var(--foreground)]"
                   >
                     {item.label}
                   </Link>

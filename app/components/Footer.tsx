@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export function Footer() {
   return (
-    <footer className="">
+    <footer className="snap-end">
       <div className="text-sm font-semibold p-6 mt-40">
         <div className="grid md:grid-cols-3">
           <div className="md:col-span-1">
