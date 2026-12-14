@@ -14,13 +14,6 @@ export const siteSettings = defineType({
   title: "Site Settings",
   type: "document",
   fields: [
-    // 페이지 상단 소개 문구 (비워 두면 기본 문구가 보여요)
-    defineField({ name: "peopleIntro", title: "People 페이지 상단 문구", type: "text", rows: 2 }),
-    defineField({ name: "projectsIntro", title: "Projects 페이지 상단 문구", type: "text", rows: 2 }),
-    defineField({ name: "publicationsIntro", title: "Publications 페이지 상단 문구", type: "text", rows: 2 }),
-    defineField({ name: "newsIntro", title: "News 페이지 상단 문구", type: "text", rows: 2 }),
-    defineField({ name: "contactIntro", title: "Contact 페이지 상단 문구", type: "text", rows: 2 }),
-
     defineField({
       name: "professorBio",
       title: "Professor bio",
@@ -60,6 +53,13 @@ export const siteSettings = defineType({
       of: [defineArrayMember({ type: "string" })],
     }),
     defineField({ name: "socialLinks", title: "Social links", type: "array", of: [linkItem] }),
+
+    // 페이지 상단 소개 문구 (비워 두면 기본 문구가 보여요)
+    defineField({ name: "peopleIntro", title: "People 페이지 상단 문구", type: "text", rows: 2 }),
+    defineField({ name: "projectsIntro", title: "Projects 페이지 상단 문구", type: "text", rows: 2 }),
+    defineField({ name: "publicationsIntro", title: "Publications 페이지 상단 문구", type: "text", rows: 2 }),
+    defineField({ name: "newsIntro", title: "News 페이지 상단 문구", type: "text", rows: 2 }),
+    defineField({ name: "contactIntro", title: "Contact 페이지 상단 문구", type: "text", rows: 2 }),
   ],
   preview: { prepare: () => ({ title: "Site Settings" }) },
 });
