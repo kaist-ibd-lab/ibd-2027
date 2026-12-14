@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Logo } from "./Logo";
@@ -14,6 +15,16 @@ const navItems = [
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const pathname = usePathname();
+
+  // 메인에서 로고를 누르면 페이지 이동 대신 맨 위로 스크롤
+  const handleLogoClick = (e: React.MouseEvent) => {
+    setIsMenuOpen(false);
+    if (pathname === "/") {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
 
   return (
     <header
@@ -22,7 +33,7 @@ export function Header() {
       }`}
     >
       <nav className="mx-auto flex items-center justify-between px-4 py-4 md:px-6">
-        <Link href="/" className="group" aria-label="IBD Lab home">
+        <Link href="/" onClick={handleLogoClick} className="group" aria-label="IBD Lab home">
           <Logo className="h-6 w-auto" />
         </Link>
 
