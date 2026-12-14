@@ -1,5 +1,4 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
-import { RESEARCH_AREAS } from "./constants";
 
 export const research = defineType({
   name: "research",
@@ -8,13 +7,6 @@ export const research = defineType({
   fields: [
     defineField({ name: "title", title: "Title", type: "string", validation: (r) => r.required() }),
     defineField({ name: "slug", title: "Slug", type: "slug", options: { source: "title", maxLength: 96 } }),
-    defineField({
-      name: "type",
-      title: "Type",
-      type: "string",
-      options: { list: ["Project", "Thesis/Dissertation"], layout: "radio" },
-      initialValue: "Project",
-    }),
     defineField({
       name: "status",
       title: "Status",
@@ -25,13 +17,6 @@ export const research = defineType({
     defineField({ name: "startDate", title: "Start", type: "date" }),
     defineField({ name: "endDate", title: "End", type: "date" }),
     defineField({ name: "funder", title: "Granted by", type: "string" }),
-    defineField({
-      name: "researchAreas",
-      title: "Research areas",
-      type: "array",
-      of: [defineArrayMember({ type: "string" })],
-      options: { list: RESEARCH_AREAS },
-    }),
     defineField({
       name: "keywords",
       title: "Keywords",
@@ -57,7 +42,7 @@ export const research = defineType({
   ],
   orderings: [{ title: "Start (최신순)", name: "startDesc", by: [{ field: "startDate", direction: "desc" }] }],
   preview: {
-    select: { title: "title", status: "status", type: "type", media: "thumbnail" },
-    prepare: ({ title, status, type, media }) => ({ title, subtitle: [status, type].filter(Boolean).join(" · "), media }),
+    select: { title: "title", status: "status", funder: "funder", media: "thumbnail" },
+    prepare: ({ title, status, funder, media }) => ({ title, subtitle: [status, funder].filter(Boolean).join(" · "), media }),
   },
 });

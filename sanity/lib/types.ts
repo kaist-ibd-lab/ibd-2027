@@ -7,7 +7,6 @@ export type Post = {
   date?: string;
   description?: string;
   location?: string;
-  tags?: string[];
   thumbnail?: SanityImageSource;
   body?: PortableTextBlock[];
   slug?: string;
@@ -16,13 +15,11 @@ export type Post = {
 export type Research = {
   _id: string;
   title: string;
-  type?: "Project" | "Thesis/Dissertation";
   status?: "Ongoing" | "Finished";
   startDate?: string;
   endDate?: string;
   funder?: string;
   keywords?: string[];
-  researchAreas?: string[];
   thumbnail?: SanityImageSource;
   slug?: string;
 };

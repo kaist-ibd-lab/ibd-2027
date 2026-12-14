@@ -4,11 +4,11 @@ export const latestPostsQuery = groq`*[_type == "post" && defined(date)] | order
   _id, title, date, description, thumbnail, "slug": slug.current
 }`;
 
-export const projectsQuery = groq`*[_type == "research" && type == "Project"] | order(startDate desc) {
+export const projectsQuery = groq`*[_type == "research"] | order(startDate desc) {
   _id, title, status, startDate, endDate, funder, keywords, thumbnail, "slug": slug.current
 }`;
 
-export const peopleQuery = groq`*[_type == "person"] | order(order asc) {
+export const peopleQuery = groq`*[_type == "person"] | order(name asc) {
   _id, name, nameKo, roles, background, interests, currentPosition, photo, email, website, bio
 }`;
 
@@ -21,15 +21,15 @@ export const siteSettingsQuery = groq`*[_type == "siteSettings"][0] {
 }`;
 
 export const postBySlugQuery = groq`*[_type == "post" && slug.current == $slug][0] {
-  _id, title, date, description, location, tags, thumbnail, body, "slug": slug.current
+  _id, title, date, description, location, thumbnail, body, "slug": slug.current
 }`;
 
 export const allPostsQuery = groq`*[_type == "post"] | order(date desc) {
-  _id, title, date, description, tags, thumbnail, "slug": slug.current
+  _id, title, date, description, thumbnail, "slug": slug.current
 }`;
 
 /** 메인 Research Projects: 진행 중인 프로젝트 + Studio에서 Featured 체크한 프로젝트 */
-export const selectedProjectsQuery = groq`*[_type == "research" && type == "Project" && (status == "Ongoing" || featured == true)]
+export const selectedProjectsQuery = groq`*[_type == "research" && (status == "Ongoing" || featured == true)]
   | order(status desc, startDate desc) {
   _id, title, status, startDate, endDate, funder, thumbnail
 }`;

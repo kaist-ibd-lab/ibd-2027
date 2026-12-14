@@ -32,7 +32,7 @@ function PersonCard({ person, alumni, hideInterests }: { person: Person; alumni?
       <h3 className="text-base font-medium">{person.name}</h3>
       {person.nameKo && <p className="text-sm text-[var(--muted)]">{person.nameKo}</p>}
       <p className="mt-2 text-sm leading-snug text-[var(--muted)]">
-        {alumni ? person.currentPosition : person.background}
+        {alumni ? person.currentPosition || person.background : person.background}
       </p>
       {!alumni && !hideInterests && person.interests && (
         <ul className="mt-3 flex flex-wrap gap-1">
