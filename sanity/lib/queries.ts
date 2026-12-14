@@ -9,7 +9,7 @@ export const projectsQuery = groq`*[_type == "research"] | order(startDate desc)
 }`;
 
 export const peopleQuery = groq`*[_type == "person"] | order(name asc) {
-  _id, name, nameKo, roles, background, interests, currentPosition, photo, email, website, bio
+  _id, name, nameKo, roles, background, interests, currentPosition, photo, email, website
 }`;
 
 export const publicationsQuery = groq`*[_type == "publication"] | order(order asc) {
@@ -19,7 +19,7 @@ export const publicationsQuery = groq`*[_type == "publication"] | order(order as
 export const siteSettingsQuery = groq`*[_type == "siteSettings"][0] {
   researchAreas, contactEmail, recruitNotice,
   peopleIntro, projectsIntro, publicationsIntro, newsIntro, contactIntro,
-  contactNote, address
+  contactNote, address, professorBio
 }`;
 
 export const postBySlugQuery = groq`*[_type == "post" && slug.current == $slug][0] {

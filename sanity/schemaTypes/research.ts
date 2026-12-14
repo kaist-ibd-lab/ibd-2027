@@ -2,7 +2,7 @@ import { defineArrayMember, defineField, defineType } from "sanity";
 
 export const research = defineType({
   name: "research",
-  title: "Research",
+  title: "Project",
   type: "document",
   fields: [
     defineField({ name: "title", title: "Title", type: "string", validation: (r) => r.required() }),
@@ -23,12 +23,6 @@ export const research = defineType({
       type: "array",
       of: [defineArrayMember({ type: "string" })],
       options: { layout: "tags" },
-    }),
-    defineField({
-      name: "team",
-      title: "Team",
-      type: "array",
-      of: [defineArrayMember({ type: "reference", to: [{ type: "person" }] })],
     }),
     defineField({ name: "thumbnail", title: "Thumbnail", type: "image", options: { hotspot: true } }),
     defineField({

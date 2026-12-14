@@ -16,7 +16,7 @@ export const video = defineType({
     }),
     defineField({ name: "youtubeUrl", title: "YouTube URL", type: "url" }),
     defineField({ name: "thumbnail", title: "Thumbnail", type: "image", options: { hotspot: true } }),
-    defineField({ name: "relatedResearch", title: "Related research", type: "reference", to: [{ type: "research" }] }),
+    defineField({ name: "relatedResearch", title: "Related project", type: "reference", to: [{ type: "research" }] }),
     defineField({ name: "featured", title: "Featured (메인 노출)", type: "boolean", initialValue: false }),
   ],
   orderings: [{ title: "Date (최신순)", name: "dateDesc", by: [{ field: "date", direction: "desc" }] }],

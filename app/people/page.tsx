@@ -89,9 +89,9 @@ export default async function PeoplePage() {
                         <PersonCard person={person} hideInterests />
                       </FadeIn>
                       <FadeIn delay={0.1} className="md:col-span-2 lg:col-span-3">
-                        {person.bio && (
+                        {settings.professorBio && (
                           <div className="space-y-4 text-base leading-snug">
-                            <PortableText value={person.bio} />
+                            <PortableText value={settings.professorBio} />
                           </div>
                         )}
                         {(person.email || person.website) && (

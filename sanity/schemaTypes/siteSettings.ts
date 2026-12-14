@@ -21,6 +21,13 @@ export const siteSettings = defineType({
     defineField({ name: "newsIntro", title: "News 페이지 상단 문구", type: "text", rows: 2 }),
     defineField({ name: "contactIntro", title: "Contact 페이지 상단 문구", type: "text", rows: 2 }),
 
+    defineField({
+      name: "professorBio",
+      title: "Professor bio",
+      description: "People 페이지 교수님 프로필 오른쪽 소개글",
+      type: "blockContent",
+    }),
+
     // 연락처 (Contact 페이지와 푸터에 함께 쓰여요)
     defineField({ name: "contactEmail", title: "Contact e-mail", type: "string" }),
     defineField({

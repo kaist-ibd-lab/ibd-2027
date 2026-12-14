@@ -34,7 +34,6 @@ export type Person = {
   photo?: SanityImageSource;
   email?: string;
   website?: string;
-  bio?: PortableTextBlock[];
 };
 
 export type Publication = {
@@ -56,4 +55,5 @@ export type SiteSettings = {
   contactIntro?: string;
   contactNote?: string;
   address?: string;
+  professorBio?: PortableTextBlock[];
 };

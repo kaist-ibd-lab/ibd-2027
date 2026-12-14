@@ -25,10 +25,9 @@ export const person = defineType({
       of: [defineArrayMember({ type: "string" })],
       options: { layout: "tags" },
     }),
-    defineField({ name: "currentPosition", title: "Current position (졸업생)", description: "졸업생 카드에 학위 대신 표시돼요.", type: "string" }),
+    defineField({ name: "currentPosition", title: "Current position (졸업생)", description: "졸업생 카드에 학위 대신 표시", type: "string" }),
     defineField({ name: "email", title: "E-mail", type: "string" }),
     defineField({ name: "website", title: "Website", type: "url" }),
-    defineField({ name: "bio", title: "Bio", type: "blockContent" }),
   ],
   orderings: [{ title: "Name", name: "nameAsc", by: [{ field: "name", direction: "asc" }] }],
   preview: {
