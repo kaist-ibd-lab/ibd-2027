@@ -29,28 +29,30 @@ export function FadeIn({
     none: { y: 0, x: 0 },
   };
 
+  // 감지용 ref는 움직이지 않는 바깥 div에 둔다.
+  // 움직이는 요소 자체를 감지하면 경계에서 들어옴/나감이 반복되며 떨린다.
   return (
-    <motion.div
-      ref={ref}
-      initial={{
-        opacity: 0,
-        y: directions[direction].y,
-        x: directions[direction].x,
-      }}
-      animate={{
-        opacity: isInView ? 1 : 0,
-        y: isInView ? 0 : directions[direction].y,
-        x: isInView ? 0 : directions[direction].x,
-      }}
-      transition={{
-        duration: 0.8,
-        delay: delay,
-        ease: [0.21, 0.47, 0.32, 0.98],
-      }}
-      className={className}
-    >
-      {children}
-    </motion.div>
+    <div ref={ref} className={className}>
+      <motion.div
+        initial={{
+          opacity: 0,
+          y: directions[direction].y,
+          x: directions[direction].x,
+        }}
+        animate={{
+          opacity: isInView ? 1 : 0,
+          y: isInView ? 0 : directions[direction].y,
+          x: isInView ? 0 : directions[direction].x,
+        }}
+        transition={{
+          duration: 0.8,
+          delay: delay,
+          ease: [0.21, 0.47, 0.32, 0.98],
+        }}
+      >
+        {children}
+      </motion.div>
+    </div>
   );
 }
 

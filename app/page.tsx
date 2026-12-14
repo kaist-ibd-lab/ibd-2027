@@ -38,7 +38,7 @@ export default async function Home() {
 
       <main>
         {/* Hero Section */}
-        <section className="snap-start flex flex-col justify-end w-full h-screen mx-auto px-6 py-24 md:px-8 md:py-32 select-none">
+        <section className="snap-start flex flex-col justify-end w-full h-svh mx-auto px-6 py-24 md:px-8 md:py-32 select-none">
           <div className="absolute top-0 right-0 pt-16 px-6">
             <FadeIn>
               <div className="font-medium text-[8vw] lg:text-[5vw] leading-none">
@@ -66,7 +66,7 @@ export default async function Home() {
         {/* Intro: Quote + Research Areas + About */}
         <ColorTransitionSection
           id="intro"
-          className="min-h-screen snap-start flex flex-col justify-between px-6 pt-24 pb-16"
+          className="min-h-svh snap-start flex flex-col justify-between px-6 pt-24 pb-16"
         >
           <div className="hidden md:block">
             <FadeIn>
@@ -122,7 +122,7 @@ export default async function Home() {
         {/* Latest News Section */}
         <ColorTransitionSection
           id="news"
-          className="h-screen px-6 pb-16 flex flex-col justify-end snap-start"
+          className="h-svh px-6 pb-16 flex flex-col justify-end snap-start"
           startBg="#1a1a1a"
           endBg="#e6e6e6"
           startText="#e6e6e6"
@@ -142,10 +142,10 @@ export default async function Home() {
               View all <ArrowUpRight />
             </Link>
           </div>
-          <FadeInStagger className="grid w-full grid-cols-2 gap-3 sm:grid-cols-3 md:gap-6">
-            {news.map((item, i) => (
-              <FadeInStaggerItem key={item._id} className={`group ${i === 3 ? "sm:hidden" : ""}`}>
-                <Link href={`/news/${item.slug}`} scroll={false} className="block relative w-full aspect-square overflow-hidden bg-gray-300">
+          <FadeInStagger className="grid w-full grid-cols-1 gap-3 sm:grid-cols-3 md:gap-6">
+            {news.slice(0, 3).map((item) => (
+              <FadeInStaggerItem key={item._id} className="group">
+                <Link href={`/news/${item.slug}`} scroll={false} className="block relative w-full aspect-[2/1] sm:aspect-square overflow-hidden bg-gray-300">
                   {!item.thumbnail && <DefaultThumbnail className="absolute inset-0" />}
                   {item.thumbnail && (
                     <>
@@ -160,10 +160,10 @@ export default async function Home() {
                     </>
                   )}
                   <div className="relative flex h-full flex-col justify-between p-3 md:p-4 text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.45)]">
-                    <h3 className="font-semibold text-sm leading-tight line-clamp-4 md:text-lg md:leading-tight md:line-clamp-5">
+                    <h3 className="font-semibold text-base leading-tight line-clamp-3 sm:text-sm sm:line-clamp-4 md:text-lg md:leading-tight md:line-clamp-5">
                       {item.title}
                     </h3>
-                    <p className="self-end font-semibold text-sm md:text-lg">
+                    <p className="self-end font-semibold text-base sm:text-sm md:text-lg">
                       {formatDate(item.date)}
                     </p>
                   </div>
@@ -181,7 +181,7 @@ export default async function Home() {
         </ColorTransitionSection>
 
         {/* Projects Preview Section */}
-        <section id="projects" className="min-h-screen snap-start flex items-end">
+        <section id="projects" className="min-h-svh snap-start flex items-end">
           <div className="w-full mx-auto max-w-6xl px-6 pt-24 pb-16 md:px-8">
             <div className="grid gap-12 md:grid-cols-12">
               <FadeIn className="md:col-span-4">
@@ -220,7 +220,7 @@ export default async function Home() {
         </section>
 
         {/* Publications Preview Section */}
-        <section id="publications" className="min-h-screen snap-start flex items-center">
+        <section id="publications" className="min-h-svh snap-start flex items-center">
           <div className="w-full mx-auto max-w-6xl px-6 py-24 md:px-8">
             <div className="grid gap-12 md:grid-cols-12">
               <FadeIn className="md:col-span-4">
