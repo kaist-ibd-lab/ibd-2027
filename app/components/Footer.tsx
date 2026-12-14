@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getSiteSettings } from "@/sanity/lib/settings";
+import { ArrowUpRight } from "./ArrowUpRight";
 
 const LINKS = [
   { label: "ibd Youtube", url: "https://www.youtube.com/channel/UC1EITs-W0fYgqrl819kKvvQ/featured" },
@@ -35,14 +36,16 @@ export async function Footer({ className = "mt-40" }: { className?: string }) {
             </address>
           </div>
 
-          <div className="flex flex-col">
+          <div className="flex flex-wrap gap-x-4 md:flex-col md:gap-x-0">
             {LINKS.map((l) => (
               <Link
                 key={l.url}
                 href={l.url}
-                className=" transition-colors hover:text-[var(--foreground)]"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-opacity hover:opacity-60"
               >
-                {l.label}
+                {l.label} <ArrowUpRight />
               </Link>
             ))}
           </div>

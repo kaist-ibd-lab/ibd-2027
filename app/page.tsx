@@ -10,7 +10,7 @@ import { sanityFetch } from "@/sanity/lib/client";
 import { urlFor } from "@/sanity/lib/image";
 import { latestPostsQuery, latestPublicationsQuery, selectedProjectsQuery, siteSettingsQuery } from "@/sanity/lib/queries";
 import type { Post, Publication, Research, SiteSettings } from "@/sanity/lib/types";
-import { ArrowRight } from "./components/ArrowUpRight";
+import { ArrowUpRight } from "./components/ArrowUpRight";
 
 const defaultResearchAreas = ["Computational Design", "Service Design", "HCI", "Smart Cities"];
 
@@ -137,7 +137,7 @@ export default async function Home() {
               href="/news"
               className="hidden sm:inline text-sm font-semibold underline underline-offset-4 transition-opacity hover:opacity-60"
             >
-              View all <ArrowRight />
+              View all <ArrowUpRight />
             </Link>
           </div>
           <FadeInStagger className="grid w-full grid-cols-2 gap-3 sm:grid-cols-3 md:gap-6">
@@ -174,7 +174,7 @@ export default async function Home() {
             href="/news"
             className="mt-6 self-start text-sm font-semibold underline underline-offset-4 transition-opacity hover:opacity-60 sm:hidden"
           >
-            View all <ArrowRight />
+            View all <ArrowUpRight />
           </Link>
         </ColorTransitionSection>
 
@@ -222,7 +222,7 @@ export default async function Home() {
                     href="/projects"
                     className="mt-8 inline-block text-sm font-semibold underline underline-offset-4 transition-opacity hover:opacity-60"
                   >
-                    View all <ArrowRight />
+                    View all <ArrowUpRight />
                   </Link>
                 </FadeIn>
               </div>
@@ -251,7 +251,7 @@ export default async function Home() {
                   href="/publications"
                   className="mt-8 inline-block text-sm font-semibold underline underline-offset-4 transition-opacity hover:opacity-60"
                 >
-                  View all <ArrowRight />
+                  View all <ArrowUpRight />
                 </Link>
               </div>
             </div>
@@ -271,7 +271,7 @@ export default async function Home() {
               href="/contact"
               className="underline underline-offset-4 transition-opacity hover:opacity-60"
             >
-              More contact info <ArrowRight />
+              More contact info <ArrowUpRight />
             </Link>
           </div>
         </section>
