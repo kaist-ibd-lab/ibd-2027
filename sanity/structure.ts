@@ -1,7 +1,17 @@
 import type { StructureResolver } from "sanity/structure";
 import { orderableDocumentListDeskItem } from "@sanity/orderable-document-list";
 
-/** Site Settings는 문서 하나만 존재하도록 고정. People은 드래그로 순서 변경. */
+/** 사이트 People 페이지와 같은 그룹 */
+const PEOPLE_GROUPS = [
+  { id: "professor", title: "Professor", role: "Professor" },
+  { id: "post-doc", title: "Post-Doc", role: "Post-Doc" },
+  { id: "phd-students", title: "PhD Students", role: "PhD Student" },
+  { id: "ms-students", title: "MS Students", role: "MS Student" },
+  { id: "phd-alumni", title: "PhD Alumni", role: "PhD Alumni" },
+  { id: "ms-alumni", title: "MS Alumni", role: "MS Alumni" },
+];
+
+/** Site Settings는 문서 하나만 존재하도록 고정. People은 그룹별로 드래그 정렬. */
 export const structure: StructureResolver = (S, context) =>
   S.list()
     .title("Content")
@@ -12,6 +22,28 @@ export const structure: StructureResolver = (S, context) =>
         .child(S.document().schemaType("siteSettings").documentId("siteSettings")),
       S.divider(),
       ...["post", "research"].map((type) => S.documentTypeListItem(type)),
-      orderableDocumentListDeskItem({ type: "person", title: "People", S, context }),
+      S.listItem()
+        .title("People")
+        .id("people")
+        .schemaType("person")
+        .child(
+          S.list()
+            .title("People")
+            .items([
+              ...PEOPLE_GROUPS.map((g) =>
+                orderableDocumentListDeskItem({
+                  type: "person",
+                  id: `people-${g.id}`,
+                  title: g.title,
+                  filter: "$role in roles",
+                  params: { role: g.role },
+                  S,
+                  context,
+                }),
+              ),
+              S.divider(),
+              S.documentTypeListItem("person").title("All people"),
+            ]),
+        ),
       ...["publication", "video"].map((type) => S.documentTypeListItem(type)),
     ]);
