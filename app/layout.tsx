@@ -13,6 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://ibd-lab-2027.vercel.app"),
   title: "IBD Lab, KAIST",
   description: "Information Based Design Lab at KAIST GSCT",
   keywords: ["design", "information", "data visualization", "research", "lab"],
