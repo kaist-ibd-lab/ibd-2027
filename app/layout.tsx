@@ -13,15 +13,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "IBD Lab | Information Based Design",
-  description:
-    "Information Based Design Lab - Exploring the intersection of data, design, and technology",
+  title: "IBD Lab, KAIST",
+  description: "Information Based Design Lab at KAIST GSCT",
   keywords: ["design", "information", "data visualization", "research", "lab"],
   authors: [{ name: "IBD Lab" }],
   openGraph: {
-    title: "IBD Lab | Information Based Design",
-    description:
-      "Information Based Design Lab - Exploring the intersection of data, design, and technology",
+    title: "IBD Lab, KAIST",
+    description: "Information Based Design Lab at KAIST GSCT",
     type: "website",
   },
 };
