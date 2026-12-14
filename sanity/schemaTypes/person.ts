@@ -28,7 +28,7 @@ export const person = defineType({
     }),
     defineField({ name: "currentPosition", title: "Current position (졸업생)", description: "졸업생 카드에 학위 대신 표시", type: "string" }),
     defineField({ name: "email", title: "E-mail", type: "string" }),
-    defineField({ name: "cv", title: "CV", description: "CV 또는 개인 웹사이트 주소. 사이트에 CV ↗ 링크로 표시", type: "url" }),
+    defineField({ name: "cv", title: "Website / CV", description: "개인 웹사이트 또는 CV 주소. 사이트에서 이름 옆 ↗ 로 표시(교수님은 Website ↗)", type: "url" }),
     orderRankField({ type: "person" }),
   ],
   orderings: [orderRankOrdering, { title: "Name", name: "nameAsc", by: [{ field: "name", direction: "asc" }] }],

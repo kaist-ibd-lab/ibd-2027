@@ -40,7 +40,22 @@ function PersonCard({
           />
         )}
       </div>
-      <h3 className="text-base font-medium">{person.name}</h3>
+      <h3 className="text-base font-medium">
+        {!hideCv && person.cv ? (
+          // 링크가 있는 사람은 이름 옆 ↗ 로 클릭 가능함을 표시
+          <a
+            href={person.cv}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="transition-opacity hover:opacity-60"
+          >
+            {person.name}
+            <span className="ml-1 text-[var(--muted)]">↗</span>
+          </a>
+        ) : (
+          person.name
+        )}
+      </h3>
       {person.nameKo && <p className="text-sm text-[var(--muted)]">{person.nameKo}</p>}
       <p className="mt-2 text-sm leading-snug text-[var(--muted)]">
         {alumni ? person.currentPosition || person.background : person.background}
@@ -56,16 +71,6 @@ function PersonCard({
             </li>
           ))}
         </ul>
-      )}
-      {!hideCv && person.cv && (
-        <a
-          href={person.cv}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-3 inline-block text-sm font-semibold text-[var(--muted)] underline underline-offset-4 transition-colors hover:text-[var(--foreground)]"
-        >
-          CV ↗
-        </a>
       )}
     </>
   );
@@ -123,7 +128,7 @@ export default async function PeoplePage() {
                             )}
                             {person.cv && (
                               <a href={person.cv} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 transition-opacity hover:opacity-60">
-                                CV ↗
+                                Website ↗
                               </a>
                             )}
                           </div>
