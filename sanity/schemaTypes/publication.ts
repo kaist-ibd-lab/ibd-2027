@@ -1,4 +1,5 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
+import { orderRankField, orderRankOrdering } from "@sanity/orderable-document-list";
 
 export const PUBLICATION_CATEGORIES = [
   "Refereed Journals (SCI(E), SSCI)",
@@ -52,8 +53,10 @@ export const publication = defineType({
       ],
     }),
     defineField({ name: "link", title: "Link / DOI", description: "DOI 주소(doi.org)가 있으면 이걸 우선해서 DOI ↗ 버튼으로 표시해요.", type: "url" }),
+    // 새 논문은 목록 맨 위(최신)로 들어가요
+    orderRankField({ type: "publication", newItemPosition: "before" }),
   ],
-  orderings: [{ title: "Year (최신순)", name: "yearDesc", by: [{ field: "year", direction: "desc" }] }],
+  orderings: [orderRankOrdering, { title: "Year (최신순)", name: "yearDesc", by: [{ field: "year", direction: "desc" }] }],
   preview: {
     select: { title: "title", citation: "citationRich", year: "year", category: "category" },
     prepare: ({ title, citation, year, category }) => ({
