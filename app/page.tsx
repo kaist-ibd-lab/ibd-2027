@@ -38,7 +38,7 @@ export default async function Home() {
 
       <main>
         {/* Hero Section */}
-        <section className="snap-start flex flex-col justify-end w-full h-[60svh] mx-auto px-6 pt-24 pb-10 md:h-svh md:px-8 md:py-32 select-none">
+        <section className="snap-start flex flex-col justify-end w-full min-h-[60svh] mx-auto px-6 pt-24 pb-10 md:min-h-svh md:px-8 md:py-32 select-none">
           <div className="absolute top-0 right-0 pt-16 px-6">
             <FadeIn once margin="0px">
               <div className="font-medium text-[8vw] lg:text-[5vw] leading-none">
@@ -116,7 +116,7 @@ export default async function Home() {
         {/* Latest News Section */}
         <ColorTransitionSection
           id="news"
-          className="h-svh px-6 pb-16 flex flex-col justify-end snap-start"
+          className="min-h-svh px-6 pt-24 pb-16 flex flex-col justify-end snap-start"
           startBg="#1a1a1a"
           endBg="#e6e6e6"
           startText="#e6e6e6"
@@ -139,7 +139,7 @@ export default async function Home() {
           <FadeInStagger className="grid w-full grid-cols-1 gap-3 sm:grid-cols-3 md:gap-6">
             {news.slice(0, 3).map((item) => (
               <FadeInStaggerItem key={item._id} className="group">
-                <Link href={`/news/${item.slug}`} scroll={false} className="block relative w-full aspect-[2/1] sm:aspect-square overflow-hidden bg-gray-300">
+                <Link href={`/news/${item.slug}`} scroll={false} className="block relative w-full aspect-[16/9] sm:aspect-square overflow-hidden bg-gray-300">
                   {!item.thumbnail && <DefaultThumbnail className="absolute inset-0" />}
                   {item.thumbnail && (
                     <>
