@@ -15,7 +15,7 @@ export async function Footer({ className = "mt-40" }: { className?: string }) {
   return (
     <footer className="snap-end">
       <div className={`text-sm font-semibold p-6 ${className}`}>
-        <div className="grid md:grid-cols-3">
+        <div className="grid md:grid-cols-3 md:gap-x-12">
           <div className="md:col-span-1">
             <p>Information Based Design Lab, GSCT Kaist</p>
             <p>{address}</p>
