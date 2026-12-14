@@ -5,6 +5,7 @@ import { Citation } from "./components/Citation";
 import { Footer } from "./components/Footer";
 import { FadeIn, FadeInStagger, FadeInStaggerItem } from "./components/FadeIn";
 import { ColorTransitionSection } from "./components/ColorTransitionSection";
+import { HeroDrawing } from "./components/HeroDrawing";
 import { DefaultThumbnail } from "./components/DefaultThumbnail";
 import { sanityFetch } from "@/sanity/lib/client";
 import { urlFor } from "@/sanity/lib/image";
@@ -38,7 +39,8 @@ export default async function Home() {
 
       <main>
         {/* Hero Section */}
-        <section className="snap-start flex flex-col justify-end w-full min-h-[60svh] mx-auto px-6 pt-24 pb-10 md:min-h-svh md:px-8 md:py-32 select-none">
+        <section className="relative isolate snap-start flex flex-col justify-end w-full min-h-[60svh] mx-auto px-6 pt-24 pb-10 md:min-h-svh md:px-8 md:py-32 select-none">
+          <HeroDrawing />
           <div className="absolute top-0 right-0 pt-16 px-6">
             <FadeIn once margin="0px">
               <div className="font-medium text-[8vw] lg:text-[5vw] leading-none">

@@ -1,0 +1,121 @@
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
+
+/**
+ * 첫 화면 배경의 도면 같은 선 그래픽.
+ * 선이 하나씩 그려졌다가 같은 순서로 지워지기를 반복합니다.
+ * 좌표는 % 단위라 화면 크기에 맞춰 늘어납니다.
+ */
+
+const CYCLE = 12; // 한 번 그렸다 지우는 데 걸리는 시간(초)
+const DRAW = 1.6; // 선 하나가 그려지는 시간
+const ERASE = 1.2; // 선 하나가 지워지는 시간
+const ERASE_START = 7.2; // 지우기 시작 시점
+
+type Line = { x1: string; y1: string; x2: string; y2: string };
+type Circle = { cx: string; cy: string; r: string };
+type Label = { x: string; y: string; text: string; anchor?: "start" | "middle" | "end" };
+
+type Item =
+  | ({ kind: "line"; at: number } & Line)
+  | ({ kind: "circle"; at: number } & Circle)
+  | ({ kind: "label"; at: number } & Label);
+
+// at: 그리기 시작 시점(초)
+const ITEMS: Item[] = [
+  // 기준선
+  { kind: "line", at: 0.2, x1: "0%", y1: "24%", x2: "100%", y2: "24%" },
+  { kind: "line", at: 0.6, x1: "70%", y1: "0%", x2: "70%", y2: "100%" },
+  { kind: "line", at: 1.0, x1: "0%", y1: "78%", x2: "100%", y2: "78%" },
+  { kind: "line", at: 1.4, x1: "40%", y1: "8%", x2: "40%", y2: "92%" },
+  // 원과 대각선
+  { kind: "circle", at: 2.0, cx: "70%", cy: "24%", r: "14%" },
+  { kind: "line", at: 2.6, x1: "40%", y1: "78%", x2: "70%", y2: "24%" },
+  { kind: "circle", at: 3.0, cx: "40%", cy: "78%", r: "0.9%" },
+  { kind: "circle", at: 3.1, cx: "70%", cy: "24%", r: "0.9%" },
+  // 치수선
+  { kind: "line", at: 3.4, x1: "40%", y1: "13%", x2: "70%", y2: "13%" },
+  { kind: "line", at: 3.5, x1: "40%", y1: "11%", x2: "40%", y2: "15%" },
+  { kind: "line", at: 3.5, x1: "70%", y1: "11%", x2: "70%", y2: "15%" },
+  { kind: "label", at: 4.0, x: "55%", y: "11.5%", text: "4800", anchor: "middle" },
+  { kind: "line", at: 3.8, x1: "84%", y1: "24%", x2: "84%", y2: "78%" },
+  { kind: "line", at: 3.9, x1: "82.5%", y1: "24%", x2: "85.5%", y2: "24%" },
+  { kind: "line", at: 3.9, x1: "82.5%", y1: "78%", x2: "85.5%", y2: "78%" },
+  { kind: "label", at: 4.4, x: "85.5%", y: "51%", text: "3200", anchor: "start" },
+  // 표기
+  { kind: "label", at: 4.6, x: "71%", y: "8.5%", text: "Ø 2400", anchor: "start" },
+  { kind: "label", at: 4.8, x: "1.5%", y: "22.5%", text: "A", anchor: "start" },
+  { kind: "label", at: 4.9, x: "1.5%", y: "76.5%", text: "B", anchor: "start" },
+];
+
+function timing(at: number, index: number) {
+  const eraseAt = ERASE_START + index * 0.12;
+  const t = [0, at, at + DRAW, eraseAt, eraseAt + ERASE, CYCLE].map((v) =>
+    Math.min(v / CYCLE, 1)
+  );
+  return {
+    times: t,
+    transition: {
+      duration: CYCLE,
+      times: t,
+      repeat: Infinity,
+      ease: "easeInOut" as const,
+    },
+  };
+}
+
+export function HeroDrawing() {
+  const reduce = useReducedMotion();
+
+  return (
+    <svg
+      aria-hidden
+      className="pointer-events-none absolute inset-0 -z-10 h-full w-full text-[var(--foreground)] opacity-30"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1}
+    >
+      {ITEMS.map((item, i) => {
+        const { transition } = timing(item.at, i);
+        const draw = reduce
+          ? {}
+          : {
+              initial: { pathLength: 0, opacity: 0 },
+              animate: { pathLength: [0, 0, 1, 1, 0, 0], opacity: [0, 1, 1, 1, 1, 0] },
+              transition,
+            };
+        const fade = reduce
+          ? {}
+          : {
+              initial: { opacity: 0 },
+              animate: { opacity: [0, 0, 1, 1, 0, 0] },
+              transition,
+            };
+
+        if (item.kind === "line") {
+          const { x1, y1, x2, y2 } = item;
+          return <motion.line key={i} x1={x1} y1={y1} x2={x2} y2={y2} vectorEffect="non-scaling-stroke" {...draw} />;
+        }
+        if (item.kind === "circle") {
+          const { cx, cy, r } = item;
+          return <motion.circle key={i} cx={cx} cy={cy} r={r} vectorEffect="non-scaling-stroke" {...draw} />;
+        }
+        return (
+          <motion.text
+            key={i}
+            x={item.x}
+            y={item.y}
+            textAnchor={item.anchor}
+            fill="currentColor"
+            stroke="none"
+            className="text-[11px] font-semibold tracking-wide"
+            {...fade}
+          >
+            {item.text}
+          </motion.text>
+        );
+      })}
+    </svg>
+  );
+}
