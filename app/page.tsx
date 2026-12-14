@@ -211,7 +211,7 @@ export default async function Home() {
                           {project.status === "Ongoing" ? "Ongoing" : project.endDate?.slice(0, 4)}
                           {project.funder && ` · ${project.funder}`}
                         </p>
-                        <h3 className="mt-1 text-base font-medium leading-snug">{project.title}</h3>
+                        <h3 className="mt-1 text-base font-medium leading-tight">{project.title}</h3>
                       </Link>
                     </FadeInStaggerItem>
                   ))}
