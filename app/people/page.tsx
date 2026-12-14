@@ -7,6 +7,7 @@ import { urlFor } from "@/sanity/lib/image";
 import { peopleQuery } from "@/sanity/lib/queries";
 import type { Person } from "@/sanity/lib/types";
 import { PortableText } from "next-sanity";
+import { ArrowUpRight } from "../components/ArrowUpRight";
 
 const GROUPS: { title: string; roles: string[]; alumni?: boolean }[] = [
   { title: "Professor", roles: ["Professor"] },
@@ -50,7 +51,7 @@ function PersonCard({
             className="transition-opacity hover:opacity-60"
           >
             {person.name}
-            <span className="ml-1 text-[var(--muted)]">↗</span>
+            <ArrowUpRight className="ml-1 text-[var(--muted)]" />
           </a>
         ) : (
           person.name
@@ -128,7 +129,7 @@ export default async function PeoplePage() {
                             )}
                             {person.cv && (
                               <a href={person.cv} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 transition-opacity hover:opacity-60">
-                                Website ↗
+                                Website <ArrowUpRight />
                               </a>
                             )}
                           </div>

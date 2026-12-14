@@ -1,5 +1,6 @@
 import { PortableText, type PortableTextComponents } from "next-sanity";
 import type { Publication } from "@/sanity/lib/types";
+import { ArrowUpRight } from "./ArrowUpRight";
 
 const components: PortableTextComponents = {
   block: { normal: ({ children }) => <>{children}</> },
@@ -32,7 +33,7 @@ export function Citation({ pub }: { pub: Publication }) {
           rel="noopener noreferrer"
           className="ml-2 whitespace-nowrap font-semibold text-[var(--muted)] underline underline-offset-4 transition-colors hover:text-[var(--foreground)]"
         >
-          {isDoi ? "DOI ↗" : "Link ↗"}
+          {isDoi ? "DOI" : "Link"} <ArrowUpRight />
         </a>
       )}
     </>
