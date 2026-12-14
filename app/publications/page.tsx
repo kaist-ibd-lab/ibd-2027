@@ -1,4 +1,5 @@
 import { Header } from "../components/Header";
+import { Citation } from "../components/Citation";
 import { Footer } from "../components/Footer";
 import { FadeIn } from "../components/FadeIn";
 import { sanityFetch } from "@/sanity/lib/client";
@@ -28,25 +29,14 @@ export default async function PublicationsPage() {
       <Header />
 
       <main className="pt-24">
-        <section className="mx-auto max-w-6xl px-6 py-24 md:px-8">
+        <section className="mx-auto max-w-6xl px-6 pt-24 pb-8 md:px-8">
           <FadeIn>
             <p className="font-mono text-xs tracking-wide uppercase text-[var(--muted)] mb-4">
               Publications
             </p>
-            <h1 className="max-w-3xl text-3xl font-normal leading-tight tracking-tight md:text-4xl">
+            <h1 className="max-w-3xl text-2xl md:text-3xl font-medium tracking-tight">
               Journal articles and conference papers from the IBD Lab.
             </h1>
-            <nav className="mt-10 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs">
-              {groups.map((g) => (
-                <a
-                  key={g.category}
-                  href={`#${anchor(g.category)}`}
-                  className="underline underline-offset-4 hover:text-[var(--muted)]"
-                >
-                  {g.category} ({g.items.length})
-                </a>
-              ))}
-            </nav>
           </FadeIn>
         </section>
 
@@ -56,29 +46,19 @@ export default async function PublicationsPage() {
             id={anchor(category)}
             className="border-t border-[var(--border)] scroll-mt-16"
           >
-            <div className="mx-auto max-w-6xl px-6 py-24 md:px-8">
-              <div className="grid gap-12 md:grid-cols-12">
+            <div className="mx-auto max-w-6xl px-6 pt-12 pb-24 md:px-8">
+              <div className="grid gap-8 md:grid-cols-12 md:gap-12">
                 <div className="md:col-span-4">
-                  <p className="font-mono text-xs tracking-wide uppercase text-[var(--muted)] md:sticky md:top-24">
+                  <h2 className="text-2xl md:text-3xl font-medium tracking-tight md:sticky md:top-24">
                     {category}
-                  </p>
+                  </h2>
                 </div>
                 <ol className="md:col-span-8 space-y-6">
                   {items.map((pub, i) => (
                     <li key={pub._id} className="grid grid-cols-[2.5rem_1fr] text-sm leading-relaxed">
                       <span className="font-mono text-xs text-[var(--muted)] pt-0.5">{i + 1}.</span>
                       <p>
-                        {pub.citation}
-                        {pub.link && (
-                          <a
-                            href={pub.link}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="ml-2 font-mono text-xs underline underline-offset-4 hover:text-[var(--muted)]"
-                          >
-                            Link
-                          </a>
-                        )}
+                        <Citation pub={pub} />
                       </p>
                     </li>
                   ))}

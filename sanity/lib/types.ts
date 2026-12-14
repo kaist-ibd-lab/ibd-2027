@@ -1,11 +1,15 @@
 import type { SanityImageSource } from "@sanity/image-url";
+import type { PortableTextBlock } from "next-sanity";
 
 export type Post = {
   _id: string;
   title: string;
   date?: string;
   description?: string;
+  location?: string;
+  tags?: string[];
   thumbnail?: SanityImageSource;
+  body?: PortableTextBlock[];
   slug?: string;
 };
 
@@ -32,12 +36,16 @@ export type Person = {
   interests?: string[];
   currentPosition?: string;
   photo?: SanityImageSource;
+  email?: string;
+  website?: string;
+  bio?: PortableTextBlock[];
 };
 
 export type Publication = {
   _id: string;
   category: string;
   citation: string;
+  citationRich?: PortableTextBlock[];
   link?: string;
 };
 

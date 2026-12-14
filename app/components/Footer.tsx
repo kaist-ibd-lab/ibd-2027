@@ -1,9 +1,9 @@
 import Link from "next/link";
 
-export function Footer() {
+export function Footer({ className = "mt-40" }: { className?: string }) {
   return (
     <footer className="snap-end">
-      <div className="text-sm font-semibold p-6 mt-40">
+      <div className={`text-sm font-semibold p-6 ${className}`}>
         <div className="grid md:grid-cols-3">
           <div className="md:col-span-1">
             <p>Information Based Design Lab, GSCT Kaist</p>
@@ -17,7 +17,7 @@ export function Footer() {
             <p>Contact</p>
             <address className="not-italic">
               <a
-                href="mailto:contact@ibdlab.kr"
+                href="mailto:jihyunlee@kaist.ac.kr"
                 className="block text-[var(--foreground)] transition-colors hover"
               >
                 If you are interested in our lab, please do not hesitate to

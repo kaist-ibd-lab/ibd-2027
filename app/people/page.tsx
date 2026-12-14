@@ -5,6 +5,7 @@ import { sanityFetch } from "@/sanity/lib/client";
 import { urlFor } from "@/sanity/lib/image";
 import { peopleQuery } from "@/sanity/lib/queries";
 import type { Person } from "@/sanity/lib/types";
+import { PortableText } from "next-sanity";
 
 const GROUPS: { title: string; roles: string[]; alumni?: boolean }[] = [
   { title: "Professor", roles: ["Professor"] },
@@ -15,7 +16,7 @@ const GROUPS: { title: string; roles: string[]; alumni?: boolean }[] = [
   { title: "MS Alumni", roles: ["MS Alumni"], alumni: true },
 ];
 
-function PersonCard({ person, alumni }: { person: Person; alumni?: boolean }) {
+function PersonCard({ person, alumni, hideInterests }: { person: Person; alumni?: boolean; hideInterests?: boolean }) {
   return (
     <>
       <div className="aspect-[3/4] bg-[var(--border)] mb-4 overflow-hidden">
@@ -28,13 +29,22 @@ function PersonCard({ person, alumni }: { person: Person; alumni?: boolean }) {
           />
         )}
       </div>
-      <h3 className="text-base font-normal">{person.name}</h3>
+      <h3 className="text-base font-medium">{person.name}</h3>
       {person.nameKo && <p className="text-sm text-[var(--muted)]">{person.nameKo}</p>}
-      <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
+      <p className="mt-2 text-sm leading-snug text-[var(--muted)]">
         {alumni ? person.currentPosition : person.background}
       </p>
-      {!alumni && person.interests && (
-        <p className="mt-2 font-mono text-xs text-[var(--muted)]">{person.interests.join(" · ")}</p>
+      {!alumni && !hideInterests && person.interests && (
+        <ul className="mt-3 flex flex-wrap gap-1">
+          {person.interests.map((k) => (
+            <li
+              key={k}
+              className="border border-[var(--foreground)]/20 px-1.5 py-0.5 text-[11px] leading-tight text-[var(--muted)]"
+            >
+              {k}
+            </li>
+          ))}
+        </ul>
       )}
     </>
   );
@@ -48,12 +58,12 @@ export default async function PeoplePage() {
       <Header />
 
       <main className="pt-24">
-        <section className="mx-auto max-w-6xl px-6 py-24 md:px-8">
+        <section className="mx-auto max-w-6xl px-6 pt-24 pb-8 md:px-8">
           <FadeIn>
             <p className="font-mono text-xs tracking-wide uppercase text-[var(--muted)] mb-4">
               People
             </p>
-            <h1 className="max-w-3xl text-3xl font-normal leading-tight tracking-tight md:text-4xl">
+            <h1 className="max-w-3xl text-2xl md:text-3xl font-medium tracking-tight">
               A multidisciplinary team of designers, researchers, and technologists.
             </h1>
           </FadeIn>
@@ -64,12 +74,42 @@ export default async function PeoplePage() {
           if (members.length === 0) return null;
           return (
             <section key={group.title} className="border-t border-[var(--border)]">
-              <div className="mx-auto max-w-6xl px-6 py-24 md:px-8">
+              <div className="mx-auto max-w-6xl px-6 pt-12 pb-24 md:px-8">
                 <FadeIn>
-                  <p className="font-mono text-xs tracking-wide uppercase text-[var(--muted)] mb-12">
-                    {group.title} <span className="ml-2">{members.length}</span>
-                  </p>
+                  <h2 className="text-2xl md:text-3xl font-medium tracking-tight mb-12">
+                    {group.title}
+                  </h2>
                 </FadeIn>
+                {group.title === "Professor" ? (
+                  members.map((person) => (
+                    <div key={person._id} className="grid gap-8 md:grid-cols-3 lg:grid-cols-4 md:gap-x-8">
+                      <FadeIn className="max-w-xs md:max-w-none">
+                        <PersonCard person={person} hideInterests />
+                      </FadeIn>
+                      <FadeIn delay={0.1} className="md:col-span-2 lg:col-span-3">
+                        {person.bio && (
+                          <div className="space-y-4 text-base leading-snug">
+                            <PortableText value={person.bio} />
+                          </div>
+                        )}
+                        {(person.email || person.website) && (
+                          <div className="mt-8 flex flex-wrap gap-x-8 gap-y-2 text-sm font-semibold">
+                            {person.email && (
+                              <a href={`mailto:${person.email}`} className="underline underline-offset-4 transition-opacity hover:opacity-60">
+                                {person.email}
+                              </a>
+                            )}
+                            {person.website && (
+                              <a href={person.website} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 transition-opacity hover:opacity-60">
+                                Website →
+                              </a>
+                            )}
+                          </div>
+                        )}
+                      </FadeIn>
+                    </div>
+                  ))
+                ) : (
                 <FadeInStagger className="grid gap-x-8 gap-y-14 grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
                   {members.map((person) => (
                     <FadeInStaggerItem key={person._id}>
@@ -77,6 +117,7 @@ export default async function PeoplePage() {
                     </FadeInStaggerItem>
                   ))}
                 </FadeInStagger>
+                )}
               </div>
             </section>
           );

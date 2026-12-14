@@ -1,4 +1,4 @@
-import { defineField, defineType } from "sanity";
+import { defineArrayMember, defineField, defineType } from "sanity";
 
 export const PUBLICATION_CATEGORIES = [
   "Refereed Journals (SCI(E), SSCI)",
@@ -31,7 +31,35 @@ export const publication = defineType({
       type: "text",
       rows: 3,
     }),
-    defineField({ name: "link", title: "Link / DOI", type: "url" }),
+    defineField({
+      name: "citationRich",
+      title: "Citation (서식)",
+      description: "사이트에 표시되는 인용문. 학술지명은 이탤릭(Ctrl/Cmd+I), 제목에는 링크를 걸 수 있어요. 비어 있으면 Full citation을 그대로 보여줍니다.",
+      type: "array",
+      of: [
+        defineArrayMember({
+          type: "block",
+          styles: [{ title: "Normal", value: "normal" }],
+          lists: [],
+          marks: {
+            decorators: [
+              { title: "Italic", value: "em" },
+              { title: "Bold", value: "strong" },
+            ],
+            annotations: [
+              {
+                name: "link",
+                type: "object",
+                title: "Link",
+                fields: [{ name: "href", type: "url", title: "URL" }],
+              },
+            ],
+          },
+        }),
+      ],
+    }),
+    defineField({ name: "link", title: "Link / DOI", description: "Citation (서식)에 링크가 없을 때 DOI ↗ 버튼으로 표시돼요.", type: "url" }),
+
     defineField({ name: "order", title: "Order (같은 카테고리 안에서 작을수록 앞)", type: "number" }),
   ],
   orderings: [{ title: "Year (최신순)", name: "yearDesc", by: [{ field: "year", direction: "desc" }] }],

@@ -6,7 +6,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Logo } from "./Logo";
 
 const navItems = [
-  { href: "/research", label: "Research" },
   { href: "/projects", label: "Projects" },
   { href: "/people", label: "People" },
   { href: "/publications", label: "Publications" },
