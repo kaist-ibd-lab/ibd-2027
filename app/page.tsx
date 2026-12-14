@@ -157,7 +157,7 @@ export default async function Home() {
                     </>
                   )}
                   <div className="relative flex h-full flex-col justify-between p-3 md:p-4 text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.45)]">
-                    <h3 className="font-semibold text-sm leading-snug line-clamp-4 md:text-lg md:leading-normal md:line-clamp-5">
+                    <h3 className="font-semibold text-sm leading-tight line-clamp-4 md:text-lg md:leading-tight md:line-clamp-5">
                       {item.title}
                     </h3>
                     <p className="self-end font-semibold text-sm md:text-lg">

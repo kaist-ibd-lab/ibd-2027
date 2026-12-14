@@ -30,7 +30,7 @@ export function Citation({ pub }: { pub: Publication }) {
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className="ml-2 whitespace-nowrap font-semibold underline underline-offset-4 transition-opacity hover:opacity-60"
+          className="ml-2 whitespace-nowrap font-semibold text-[var(--muted)] underline underline-offset-4 transition-colors hover:text-[var(--foreground)]"
         >
           {isDoi ? "DOI ↗" : "Link ↗"}
         </a>
