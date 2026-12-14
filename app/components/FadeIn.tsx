@@ -9,6 +9,8 @@ interface FadeInProps {
   direction?: "up" | "down" | "left" | "right" | "none";
   className?: string;
   once?: boolean;
+  /** 화면 가장자리에서 얼마나 안쪽에 들어와야 나타날지 */
+  margin?: string;
 }
 
 export function FadeIn({
@@ -17,9 +19,10 @@ export function FadeIn({
   direction = "up",
   className = "",
   once = false,
+  margin = "-100px",
 }: FadeInProps) {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once, margin: "-100px" });
+  const isInView = useInView(ref, { once, margin: margin as `${number}px` });
 
   const directions = {
     up: { y: 40, x: 0 },

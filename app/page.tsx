@@ -38,27 +38,21 @@ export default async function Home() {
 
       <main>
         {/* Hero Section */}
-        <section className="snap-start flex flex-col justify-end w-full h-svh mx-auto px-6 py-24 md:px-8 md:py-32 select-none">
+        <section className="snap-start flex flex-col justify-end w-full h-[60svh] mx-auto px-6 pt-24 pb-10 md:h-svh md:px-8 md:py-32 select-none">
           <div className="absolute top-0 right-0 pt-16 px-6">
-            <FadeIn>
+            <FadeIn once margin="0px">
               <div className="font-medium text-[8vw] lg:text-[5vw] leading-none">
                 GSCT KAIST
               </div>
             </FadeIn>
           </div>
-          {/* 모바일: 인용문을 첫 화면에 */}
-          <FadeIn className="md:hidden mb-auto mt-28">
-            <p className="text-2xl font-medium leading-tight">
-              The essence of technology is by no means anything technological
-            </p>
-            <p className="mt-3 text-right text-lg font-medium">Martin Heidegger</p>
-          </FadeIn>
-          <FadeIn>
-            <h1 className="text-[16vw] leading-[0.9] tracking-tight lg:text-[13vw] font-normal">
+          {/* 첫 화면 제목은 처음 한 번만 나타나고, 스크롤 중엔 움직이지 않음 */}
+          <FadeIn once margin="0px">
+            <h1 className="text-[min(16vw,11svh)] leading-[0.9] tracking-tight md:text-[min(13vw,22svh)] font-normal">
               Information
               <br />
-              <FadeIn delay={0.1}>Based Design</FadeIn>
-              <FadeIn delay={0.2}>Lab</FadeIn>
+              <FadeIn once margin="0px" delay={0.1}>Based Design</FadeIn>
+              <FadeIn once margin="0px" delay={0.2}>Lab</FadeIn>
             </h1>
           </FadeIn>
         </section>
@@ -68,7 +62,7 @@ export default async function Home() {
           id="intro"
           className="min-h-svh snap-start flex flex-col justify-between px-6 pt-24 pb-16"
         >
-          <div className="hidden md:block">
+          <div>
             <FadeIn>
               <div className="font-medium text-[8vw] lg:text-[4vw] leading-none mb-4">
                 The essence of technology is by no means anything technological
@@ -81,7 +75,7 @@ export default async function Home() {
             </FadeIn>
           </div>
 
-          <div className="md:mt-16 grid gap-12 md:grid-cols-3">
+          <div className="mt-16 grid gap-12 md:grid-cols-3">
             <FadeInStagger className="md:col-span-1">
               <FadeInStaggerItem>
                 <div className="font-semibold text-lg mb-4">Research Areas</div>
