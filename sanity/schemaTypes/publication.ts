@@ -34,7 +34,7 @@ export const publication = defineType({
     defineField({
       name: "citationRich",
       title: "Citation (서식)",
-      description: "사이트에 표시되는 인용문. 학술지명은 이탤릭(Ctrl/Cmd+I), 제목에는 링크를 걸 수 있어요. 비어 있으면 Full citation을 그대로 보여줍니다.",
+      description: "사이트에 표시되는 인용문. 학술지명은 이탤릭(Ctrl/Cmd+I). 여기 건 링크는 본문이 아니라 끝의 Link ↗ 버튼으로 표시돼요. 비어 있으면 Full citation을 그대로 보여줍니다.",
       type: "array",
       of: [
         defineArrayMember({
@@ -58,7 +58,7 @@ export const publication = defineType({
         }),
       ],
     }),
-    defineField({ name: "link", title: "Link / DOI", description: "Citation (서식)에 링크가 없을 때 DOI ↗ 버튼으로 표시돼요.", type: "url" }),
+    defineField({ name: "link", title: "Link / DOI", description: "DOI 주소(doi.org)가 있으면 이걸 우선해서 DOI ↗ 버튼으로 표시해요.", type: "url" }),
 
     defineField({ name: "order", title: "Order (같은 카테고리 안에서 작을수록 앞)", type: "number" }),
   ],
