@@ -16,7 +16,11 @@ export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 font-semibold text-sm">
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 font-semibold text-sm transition-colors duration-200 ${
+        isMenuOpen ? "text-white" : ""
+      }`}
+    >
       <nav className="mx-auto flex items-center justify-between px-4 py-4 md:px-6">
         <Link href="/" className="group" aria-label="IBD Lab home">
           <Logo className="h-6 w-auto" />
@@ -52,7 +56,7 @@ export function Header() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 -z-10 bg-[var(--background)] pt-[56px] md:hidden"
+            className="fixed inset-0 -z-10 bg-black pt-[56px] md:hidden"
           >
             <ul className="flex flex-col px-4 py-6">
               {navItems.map((item, index) => (
@@ -65,7 +69,7 @@ export function Header() {
                   <Link
                     href={item.href}
                     onClick={() => setIsMenuOpen(false)}
-                    className="block py-4 text-base text-[var(--foreground)]"
+                    className="block py-4 text-base text-white"
                   >
                     {item.label}
                   </Link>
