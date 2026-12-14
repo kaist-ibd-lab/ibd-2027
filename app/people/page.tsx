@@ -1,5 +1,6 @@
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
+import { getSiteSettings } from "@/sanity/lib/settings";
 import { FadeIn, FadeInStagger, FadeInStaggerItem } from "../components/FadeIn";
 import { sanityFetch } from "@/sanity/lib/client";
 import { urlFor } from "@/sanity/lib/image";
@@ -51,6 +52,7 @@ function PersonCard({ person, alumni, hideInterests }: { person: Person; alumni?
 }
 
 export default async function PeoplePage() {
+  const settings = await getSiteSettings();
   const people = await sanityFetch<Person[]>(peopleQuery, []);
 
   return (
@@ -63,8 +65,8 @@ export default async function PeoplePage() {
             <p className="font-mono text-xs tracking-wide uppercase text-[var(--muted)] mb-4">
               People
             </p>
-            <h1 className="max-w-3xl text-2xl md:text-3xl font-medium tracking-tight">
-              A multidisciplinary team of designers, researchers, and technologists.
+            <h1 className="max-w-3xl text-2xl md:text-3xl font-medium tracking-tight whitespace-pre-line">
+              {settings.peopleIntro}
             </h1>
           </FadeIn>
         </section>

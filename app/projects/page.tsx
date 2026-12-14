@@ -1,5 +1,6 @@
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
+import { getSiteSettings } from "@/sanity/lib/settings";
 import { DefaultThumbnail } from "../components/DefaultThumbnail";
 import { FadeIn, FadeInStagger, FadeInStaggerItem } from "../components/FadeIn";
 import { sanityFetch } from "@/sanity/lib/client";
@@ -8,6 +9,7 @@ import { projectsQuery } from "@/sanity/lib/queries";
 import type { Research } from "@/sanity/lib/types";
 
 export default async function ProjectsPage() {
+  const settings = await getSiteSettings();
   const projects = await sanityFetch<Research[]>(projectsQuery, []);
   const groups = [
     { title: "Ongoing", items: projects.filter((p) => p.status === "Ongoing") },
@@ -27,9 +29,8 @@ export default async function ProjectsPage() {
             <p className="font-mono text-xs tracking-wide uppercase text-[var(--muted)] mb-4">
               Projects
             </p>
-            <h1 className="max-w-3xl text-2xl md:text-3xl font-medium tracking-tight">
-              Funded research projects with government, industry, and academic
-              partners.
+            <h1 className="max-w-3xl text-2xl md:text-3xl font-medium tracking-tight whitespace-pre-line">
+              {settings.projectsIntro}
             </h1>
           </FadeIn>
         </section>

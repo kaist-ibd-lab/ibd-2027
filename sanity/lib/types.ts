@@ -50,4 +50,15 @@ export type SiteSettings = {
   researchAreas?: string[];
   contactEmail?: string;
   recruitNotice?: string;
+  peopleIntro?: string;
+  projectsIntro?: string;
+  publicationsIntro?: string;
+  newsIntro?: string;
+  contactIntro?: string;
+  contactNote?: string;
+  address?: string;
+  footerLabName?: string;
+  footerCopyright?: string;
+  footerContactText?: string;
+  footerLinks?: { label?: string; url?: string }[];
 };

@@ -1,8 +1,10 @@
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
+import { getSiteSettings } from "@/sanity/lib/settings";
 import { FadeIn } from "../components/FadeIn";
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const settings = await getSiteSettings();
   return (
     <div className="min-h-screen bg-[var(--background)] md:flex md:h-screen md:flex-col">
       <Header />
@@ -13,8 +15,8 @@ export default function ContactPage() {
             <p className="font-mono text-xs tracking-wide uppercase text-[var(--muted)] mb-4">
               Contact
             </p>
-            <h1 className="max-w-3xl text-2xl md:text-3xl font-medium tracking-tight">
-              We are open to collaborations, research partnerships, and inquiries.
+            <h1 className="max-w-3xl text-2xl md:text-3xl font-medium tracking-tight whitespace-pre-line">
+              {settings.contactIntro}
             </h1>
           </FadeIn>
         </section>
@@ -27,13 +29,13 @@ export default function ContactPage() {
                   Inquiries
                 </p>
                 <a
-                  href="mailto:jihyunlee@kaist.ac.kr"
+                  href={`mailto:${settings.contactEmail}`}
                   className="text-xl underline underline-offset-4 transition-colors hover:text-[var(--muted)]"
                 >
-                  jihyunlee@kaist.ac.kr
+                  {settings.contactEmail}
                 </a>
-                <p className="mt-8 text-base leading-relaxed text-[var(--muted)]">
-                  For project inquiries, collaboration proposals, or general questions about our work.
+                <p className="mt-8 text-base leading-relaxed text-[var(--muted)] whitespace-pre-line">
+                  {settings.contactNote}
                 </p>
               </FadeIn>
 
@@ -41,10 +43,8 @@ export default function ContactPage() {
                 <p className="font-mono text-xs tracking-wide uppercase text-[var(--muted)] mb-6">
                   Location
                 </p>
-                <p className="text-base leading-relaxed">
-                  3321, N25, 291 Daehak-ro, Yuseong-gu,
-                  <br />
-                  Daejeon, Republic of Korea
+                <p className="text-base leading-relaxed whitespace-pre-line">
+                  {settings.address}
                 </p>
                 <div className="mt-6 aspect-[4/3] w-full overflow-hidden bg-[var(--border)] md:aspect-auto md:min-h-[180px] md:flex-1">
                   <iframe

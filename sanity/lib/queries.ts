@@ -17,7 +17,10 @@ export const publicationsQuery = groq`*[_type == "publication"] | order(order as
 }`;
 
 export const siteSettingsQuery = groq`*[_type == "siteSettings"][0] {
-  researchAreas, contactEmail, recruitNotice
+  researchAreas, contactEmail, recruitNotice,
+  peopleIntro, projectsIntro, publicationsIntro, newsIntro, contactIntro,
+  contactNote, address,
+  footerLabName, footerCopyright, footerContactText, footerLinks[]{ label, url }
 }`;
 
 export const postBySlugQuery = groq`*[_type == "post" && slug.current == $slug][0] {

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { formatDate } from "@/lib/formatDate";
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
+import { getSiteSettings } from "@/sanity/lib/settings";
 import { DefaultThumbnail } from "../components/DefaultThumbnail";
 import { FadeIn, FadeInStagger, FadeInStaggerItem } from "../components/FadeIn";
 import { sanityFetch } from "@/sanity/lib/client";
@@ -12,6 +13,7 @@ import type { Post } from "@/sanity/lib/types";
 export const metadata = { title: "News | IBD Lab" };
 
 export default async function NewsPage() {
+  const settings = await getSiteSettings();
   const posts = await sanityFetch<Post[]>(allPostsQuery, []);
 
   return (
@@ -24,8 +26,8 @@ export default async function NewsPage() {
             <p className="font-mono text-xs tracking-wide uppercase text-[var(--muted)] mb-4">
               News
             </p>
-            <h1 className="max-w-3xl text-2xl md:text-3xl font-medium tracking-tight">
-              IBD Events
+            <h1 className="max-w-3xl text-2xl md:text-3xl font-medium tracking-tight whitespace-pre-line">
+              {settings.newsIntro}
             </h1>
           </FadeIn>
         </section>

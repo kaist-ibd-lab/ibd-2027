@@ -1,6 +1,7 @@
 import { Header } from "../components/Header";
 import { Citation } from "../components/Citation";
 import { Footer } from "../components/Footer";
+import { getSiteSettings } from "@/sanity/lib/settings";
 import { FadeIn } from "../components/FadeIn";
 import { sanityFetch } from "@/sanity/lib/client";
 import { publicationsQuery } from "@/sanity/lib/queries";
@@ -18,6 +19,7 @@ const CATEGORIES = [
 const anchor = (c: string) => c.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
 
 export default async function PublicationsPage() {
+  const settings = await getSiteSettings();
   const publications = await sanityFetch<Publication[]>(publicationsQuery, []);
   const groups = CATEGORIES.map((category) => ({
     category,
@@ -34,8 +36,8 @@ export default async function PublicationsPage() {
             <p className="font-mono text-xs tracking-wide uppercase text-[var(--muted)] mb-4">
               Publications
             </p>
-            <h1 className="max-w-3xl text-2xl md:text-3xl font-medium tracking-tight">
-              Journal articles and conference papers from the IBD Lab.
+            <h1 className="max-w-3xl text-2xl md:text-3xl font-medium tracking-tight whitespace-pre-line">
+              {settings.publicationsIntro}
             </h1>
           </FadeIn>
         </section>
