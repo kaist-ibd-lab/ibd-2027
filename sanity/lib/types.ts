@@ -20,6 +20,9 @@ export type Research = {
   funder?: string;
   keywords?: string[];
   thumbnail?: SanityImageSource;
+  videoUrl?: string;
+  /** 서버에서 채움: 사진이 없을 때 쓸 영상 썸네일 */
+  videoThumbnail?: string | null;
   slug?: string;
 };
 

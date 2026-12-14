@@ -1,16 +1,17 @@
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
 import { getSiteSettings } from "@/sanity/lib/settings";
-import { DefaultThumbnail } from "../components/DefaultThumbnail";
+import { ProjectThumbnail } from "../components/ProjectThumbnail";
+import { ArrowUpRight } from "../components/ArrowUpRight";
 import { FadeIn, FadeInStagger, FadeInStaggerItem } from "../components/FadeIn";
 import { sanityFetch } from "@/sanity/lib/client";
-import { urlFor } from "@/sanity/lib/image";
+import { withVideoThumbnails } from "@/lib/youtube";
 import { projectsQuery } from "@/sanity/lib/queries";
 import type { Research } from "@/sanity/lib/types";
 
 export default async function ProjectsPage() {
   const settings = await getSiteSettings();
-  const projects = await sanityFetch<Research[]>(projectsQuery, []);
+  const projects = await withVideoThumbnails(await sanityFetch<Research[]>(projectsQuery, []));
   const groups = [
     { title: "Ongoing", items: projects.filter((p) => p.status === "Ongoing") },
     {
@@ -47,26 +48,29 @@ export default async function ProjectsPage() {
                 <FadeInStagger className="grid gap-12 sm:grid-cols-2">
                   {items.map((project) => (
                     <FadeInStaggerItem key={project._id} className="group">
-                      <div className="relative aspect-[4/3] bg-[var(--border)] mb-6 overflow-hidden">
-                        {project.thumbnail ? (
-                          <>
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img
-                              src={urlFor(project.thumbnail)
-                                .width(1200)
-                                .height(900)
-                                .fit("crop")
-                                .auto("format")
-                                .url()}
-                              alt={project.title}
-                              className="h-full w-full object-cover"
-                            />
-                            <div className="absolute inset-0 bg-black/30" />
-                          </>
-                        ) : (
-                          <DefaultThumbnail className="h-full w-full" />
-                        )}
-                      </div>
+                      {project.videoUrl ? (
+                        <a
+                          href={project.videoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${project.title} video`}
+                          className="relative mb-6 block aspect-[4/3] overflow-hidden bg-[var(--border)]"
+                        >
+                          <ProjectThumbnail project={project} width={1200} height={900} />
+                          {/* 재생 버튼 */}
+                          <span className="absolute inset-0 flex items-center justify-center">
+                            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/90 text-black transition-transform group-hover:scale-110">
+                              <svg viewBox="0 0 12 12" className="ml-0.5 h-4 w-4" fill="currentColor" aria-hidden="true">
+                                <path d="M2.5 1.5 L10.5 6 L2.5 10.5 Z" />
+                              </svg>
+                            </span>
+                          </span>
+                        </a>
+                      ) : (
+                        <div className="relative mb-6 aspect-[4/3] overflow-hidden bg-[var(--border)]">
+                          <ProjectThumbnail project={project} width={1200} height={900} />
+                        </div>
+                      )}
                       <div className="flex items-start justify-between gap-4">
                         <div>
                           <h2 className="text-lg font-medium leading-snug">
@@ -81,6 +85,16 @@ export default async function ProjectsPage() {
                             <p className="mt-3 font-mono text-xs text-[var(--muted)]">
                               {project.keywords.join(" · ")}
                             </p>
+                          )}
+                          {project.videoUrl && (
+                            <a
+                              href={project.videoUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="mt-3 inline-block text-sm font-semibold text-[var(--muted)] underline underline-offset-4 transition-colors hover:text-[var(--foreground)]"
+                            >
+                              Video <ArrowUpRight />
+                            </a>
                           )}
                         </div>
                         <span className="font-mono text-xs text-[var(--muted)] shrink-0">

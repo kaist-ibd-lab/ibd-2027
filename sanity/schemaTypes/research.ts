@@ -26,6 +26,12 @@ export const research = defineType({
     }),
     defineField({ name: "thumbnail", title: "Thumbnail", type: "image", options: { hotspot: true } }),
     defineField({
+      name: "videoUrl",
+      title: "Video (YouTube URL)",
+      description: "Thumbnail이 없으면 영상 썸네일을 대신 사용",
+      type: "url",
+    }),
+    defineField({
       name: "featured",
       title: "Featured (메인 Research Projects 노출)",
       description: "진행 중(Ongoing)인 프로젝트는 체크하지 않아도 메인에 나옵니다. 종료된 프로젝트 중 메인에 보여줄 것만 체크하세요.",

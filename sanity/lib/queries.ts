@@ -5,7 +5,7 @@ export const latestPostsQuery = groq`*[_type == "post" && defined(date)] | order
 }`;
 
 export const projectsQuery = groq`*[_type == "research"] | order(startDate desc) {
-  _id, title, status, startDate, endDate, funder, keywords, thumbnail, "slug": slug.current
+  _id, title, status, startDate, endDate, funder, keywords, thumbnail, videoUrl, "slug": slug.current
 }`;
 
 export const peopleQuery = groq`*[_type == "person"] | order(orderRank asc, name asc) {
@@ -33,7 +33,7 @@ export const allPostsQuery = groq`*[_type == "post"] | order(date desc) {
 /** 메인 Research Projects: 진행 중인 프로젝트 + Studio에서 Featured 체크한 프로젝트 */
 export const selectedProjectsQuery = groq`*[_type == "research" && (status == "Ongoing" || featured == true)]
   | order(status desc, startDate desc) {
-  _id, title, status, startDate, endDate, funder, thumbnail
+  _id, title, status, startDate, endDate, funder, thumbnail, videoUrl
 }`;
 
 /** 메인 Publications 미리보기: SCI(E)/SSCI 저널 최신 5편 */

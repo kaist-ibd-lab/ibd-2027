@@ -11,6 +11,8 @@ import { urlFor } from "@/sanity/lib/image";
 import { latestPostsQuery, latestPublicationsQuery, selectedProjectsQuery, siteSettingsQuery } from "@/sanity/lib/queries";
 import type { Post, Publication, Research, SiteSettings } from "@/sanity/lib/types";
 import { ArrowUpRight } from "./components/ArrowUpRight";
+import { withVideoThumbnails } from "@/lib/youtube";
+import { ProjectThumbnail } from "./components/ProjectThumbnail";
 
 const defaultResearchAreas = ["Computational Design", "Service Design", "HCI", "Smart Cities"];
 
@@ -25,7 +27,7 @@ export default async function Home() {
   const [news, settings, selectedProjects, publications] = await Promise.all([
     sanityFetch<Post[]>(latestPostsQuery, []),
     sanityFetch<SiteSettings | null>(siteSettingsQuery, null),
-    sanityFetch<Research[]>(selectedProjectsQuery, []),
+    sanityFetch<Research[]>(selectedProjectsQuery, []).then(withVideoThumbnails),
     sanityFetch<Publication[]>(latestPublicationsQuery, []),
   ]);
   const researchAreas = settings?.researchAreas?.length ? settings.researchAreas : defaultResearchAreas;
@@ -193,20 +195,7 @@ export default async function Home() {
                     <FadeInStaggerItem key={project._id} className="group">
                       <Link href="/projects" className="block">
                         <div className="relative aspect-[16/9] bg-[var(--border)] mb-3 overflow-hidden">
-                          {project.thumbnail ? (
-                            <>
-                              {/* eslint-disable-next-line @next/next/no-img-element */}
-                              <img
-                                src={urlFor(project.thumbnail).width(960).height(540).fit("crop").auto("format").url()}
-                                alt=""
-                                className="h-full w-full object-cover"
-                              />
-                              {/* 어두운 반투명 레이어 */}
-                              <div className="absolute inset-0 bg-black/30" />
-                            </>
-                          ) : (
-                            <DefaultThumbnail className="h-full w-full" />
-                          )}
+                          <ProjectThumbnail project={project} width={960} height={540} />
                         </div>
                         <p className="font-mono text-xs text-[var(--muted)]">
                           {project.status === "Ongoing" ? "Ongoing" : project.endDate?.slice(0, 4)}
