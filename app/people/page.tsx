@@ -86,7 +86,7 @@ export default async function PeoplePage() {
       <Header />
 
       <main className="pt-24">
-        <section className="mx-auto max-w-6xl px-6 pt-24 pb-8 md:px-8">
+        <section className="mx-auto max-w-6xl px-6 pt-8 pb-8 md:px-8 md:pt-24">
           <FadeIn>
             <p className="font-mono text-xs tracking-wide uppercase text-[var(--muted)] mb-4">
               People

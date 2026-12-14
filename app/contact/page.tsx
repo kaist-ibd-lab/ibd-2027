@@ -10,7 +10,7 @@ export default async function ContactPage() {
       <Header />
 
       <main className="pt-24 md:flex md:min-h-0 md:flex-1 md:flex-col">
-        <section className="mx-auto w-full max-w-6xl px-6 pt-24 pb-8 md:px-8">
+        <section className="mx-auto w-full max-w-6xl px-6 pt-8 pb-8 md:px-8 md:pt-24">
           <FadeIn>
             <p className="font-mono text-xs tracking-wide uppercase text-[var(--muted)] mb-4">
               Contact
