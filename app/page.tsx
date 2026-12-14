@@ -134,14 +134,14 @@ export default async function Home() {
             {/* PC: 썸네일 우측 위 */}
             <Link
               href="/news"
-              className="hidden md:inline text-sm font-semibold underline underline-offset-4 transition-opacity hover:opacity-60"
+              className="hidden sm:inline text-sm font-semibold underline underline-offset-4 transition-opacity hover:opacity-60"
             >
               View all →
             </Link>
           </div>
-          <FadeInStagger className="grid w-full grid-cols-2 gap-3 sm:max-w-[calc(100svh-15rem)] md:max-w-none md:grid-cols-3 md:gap-6">
+          <FadeInStagger className="grid w-full grid-cols-2 gap-3 sm:grid-cols-3 md:gap-6">
             {news.map((item, i) => (
-              <FadeInStaggerItem key={item._id} className={`group ${i === 3 ? "md:hidden" : ""}`}>
+              <FadeInStaggerItem key={item._id} className={`group ${i === 3 ? "sm:hidden" : ""}`}>
                 <Link href={`/news/${item.slug}`} scroll={false} className="block relative w-full aspect-square overflow-hidden bg-gray-300">
                   {!item.thumbnail && <DefaultThumbnail className="absolute inset-0" />}
                   {item.thumbnail && (
@@ -171,7 +171,7 @@ export default async function Home() {
           {/* 모바일: 썸네일 아래 */}
           <Link
             href="/news"
-            className="mt-6 self-start text-sm font-semibold underline underline-offset-4 transition-opacity hover:opacity-60 md:hidden"
+            className="mt-6 self-start text-sm font-semibold underline underline-offset-4 transition-opacity hover:opacity-60 sm:hidden"
           >
             View all →
           </Link>
