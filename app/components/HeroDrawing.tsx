@@ -71,7 +71,7 @@ export function HeroDrawing() {
   return (
     <svg
       aria-hidden
-      className="pointer-events-none absolute inset-0 -z-10 h-full w-full text-[var(--foreground)] opacity-30"
+      className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-svh w-full md:bottom-0 md:h-full text-[var(--foreground)] opacity-30"
       fill="none"
       stroke="currentColor"
       strokeWidth={1}
