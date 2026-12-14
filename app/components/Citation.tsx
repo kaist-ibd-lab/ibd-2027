@@ -24,7 +24,7 @@ export function Citation({ pub }: { pub: Publication }) {
 
   return (
     <>
-      {rich?.length ? <PortableText value={rich} components={components} /> : pub.citation}
+      {rich?.length ? <PortableText value={rich} components={components} /> : null}
       {href && (
         <a
           href={href}

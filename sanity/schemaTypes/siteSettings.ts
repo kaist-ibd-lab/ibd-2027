@@ -45,7 +45,6 @@ export const siteSettings = defineType({
       type: "array",
       of: [defineArrayMember({ type: "string" })],
     }),
-    defineField({ name: "recruitNotice", title: "Recruit notice (학생 모집 공지)", type: "text", rows: 3 }),
     defineField({
       name: "collaborators",
       title: "Collaborators",

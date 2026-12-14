@@ -8,16 +8,16 @@ export const projectsQuery = groq`*[_type == "research"] | order(startDate desc)
   _id, title, status, startDate, endDate, funder, keywords, thumbnail, "slug": slug.current
 }`;
 
-export const peopleQuery = groq`*[_type == "person"] | order(name asc) {
+export const peopleQuery = groq`*[_type == "person"] | order(orderRank asc, name asc) {
   _id, name, nameKo, roles, background, interests, currentPosition, photo, email, website
 }`;
 
-export const publicationsQuery = groq`*[_type == "publication"] | order(year desc, citation asc) {
-  _id, category, citation, citationRich, link
+export const publicationsQuery = groq`*[_type == "publication"] | order(year desc, pt::text(citationRich) asc) {
+  _id, category, citationRich, link
 }`;
 
 export const siteSettingsQuery = groq`*[_type == "siteSettings"][0] {
-  researchAreas, contactEmail, recruitNotice,
+  researchAreas, contactEmail,
   peopleIntro, projectsIntro, publicationsIntro, newsIntro, contactIntro,
   contactNote, address, professorBio
 }`;
@@ -38,6 +38,6 @@ export const selectedProjectsQuery = groq`*[_type == "research" && (status == "O
 
 /** 메인 Publications 미리보기: SCI(E)/SSCI 저널 최신 5편 */
 export const latestPublicationsQuery = groq`*[_type == "publication" && category == "Refereed Journals (SCI(E), SSCI)"]
-  | order(year desc, citation asc)[0...5] {
-  _id, category, citation, citationRich, link
+  | order(year desc, pt::text(citationRich) asc)[0...5] {
+  _id, category, citationRich, link
 }`;

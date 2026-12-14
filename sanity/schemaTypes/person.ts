@@ -1,4 +1,5 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
+import { orderRankField, orderRankOrdering } from "@sanity/orderable-document-list";
 import { PERSON_ROLES } from "./constants";
 
 export const person = defineType({
@@ -28,8 +29,9 @@ export const person = defineType({
     defineField({ name: "currentPosition", title: "Current position (졸업생)", description: "졸업생 카드에 학위 대신 표시", type: "string" }),
     defineField({ name: "email", title: "E-mail", type: "string" }),
     defineField({ name: "website", title: "Website", type: "url" }),
+    orderRankField({ type: "person" }),
   ],
-  orderings: [{ title: "Name", name: "nameAsc", by: [{ field: "name", direction: "asc" }] }],
+  orderings: [orderRankOrdering, { title: "Name", name: "nameAsc", by: [{ field: "name", direction: "asc" }] }],
   preview: {
     select: { title: "name", subtitle: "nameKo", roles: "roles", media: "photo" },
     prepare: ({ title, subtitle, roles, media }) => ({

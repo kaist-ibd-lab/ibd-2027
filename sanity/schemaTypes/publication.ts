@@ -25,16 +25,9 @@ export const publication = defineType({
     defineField({ name: "venue", title: "Venue & details", description: "학술지/학회명, 권호, 페이지", type: "string" }),
     defineField({ name: "index", title: "Index", description: "예: SCIE (IF=3.4)", type: "string" }),
     defineField({
-      name: "citation",
-      title: "Full citation",
-      description: "원문 그대로의 인용문. 위 필드와 다를 경우 이것을 기준으로 확인하세요.",
-      type: "text",
-      rows: 3,
-    }),
-    defineField({
       name: "citationRich",
-      title: "Citation (서식)",
-      description: "사이트에 표시되는 인용문. 학술지명은 이탤릭(Ctrl/Cmd+I). 여기 건 링크는 본문이 아니라 끝의 Link ↗ 버튼으로 표시돼요. 비어 있으면 Full citation을 그대로 보여줍니다.",
+      title: "Citation",
+      description: "사이트에 표시되는 인용문. 학술지명은 이탤릭(Ctrl/Cmd+I). 여기 건 링크는 본문이 아니라 끝의 Link ↗ 버튼으로 표시",
       type: "array",
       of: [
         defineArrayMember({
@@ -62,9 +55,14 @@ export const publication = defineType({
   ],
   orderings: [{ title: "Year (최신순)", name: "yearDesc", by: [{ field: "year", direction: "desc" }] }],
   preview: {
-    select: { title: "title", citation: "citation", year: "year", category: "category" },
+    select: { title: "title", citation: "citationRich", year: "year", category: "category" },
     prepare: ({ title, citation, year, category }) => ({
-      title: title || citation,
+      title:
+        title ||
+        (citation as { children?: { text?: string }[] }[] | undefined)
+          ?.flatMap((b) => b.children?.map((c) => c.text) ?? [])
+          .join("") ||
+        "Untitled",
       subtitle: [year, category].filter(Boolean).join(" · "),
     }),
   },

@@ -39,7 +39,6 @@ export type Person = {
 export type Publication = {
   _id: string;
   category: string;
-  citation: string;
   citationRich?: PortableTextBlock[];
   link?: string;
 };
@@ -47,7 +46,6 @@ export type Publication = {
 export type SiteSettings = {
   researchAreas?: string[];
   contactEmail?: string;
-  recruitNotice?: string;
   peopleIntro?: string;
   projectsIntro?: string;
   publicationsIntro?: string;
