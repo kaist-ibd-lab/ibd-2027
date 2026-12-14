@@ -38,7 +38,7 @@ export default async function Home() {
 
       <main>
         {/* Hero Section */}
-        <section className="snap-start flex flex-col justify-end w-full h-screen mx-auto px-6 py-24 md:px-8 md:py-32">
+        <section className="snap-start flex flex-col justify-end w-full h-screen mx-auto px-6 py-24 md:px-8 md:py-32 select-none">
           <div className="absolute top-0 right-0 pt-16 px-6">
             <FadeIn>
               <div className="font-medium text-[8vw] lg:text-[5vw] leading-none">
