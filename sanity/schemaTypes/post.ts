@@ -8,7 +8,6 @@ export const post = defineType({
     defineField({ name: "title", title: "Title", type: "string", validation: (r) => r.required() }),
     defineField({ name: "slug", title: "Slug", type: "slug", options: { source: "title", maxLength: 96 } }),
     defineField({ name: "date", title: "Date", type: "date" }),
-    defineField({ name: "description", title: "Summary", type: "string" }),
     defineField({ name: "location", title: "Location", type: "string" }),
     defineField({ name: "thumbnail", title: "Thumbnail", type: "image", options: { hotspot: true } }),
     defineField({ name: "featured", title: "Featured (메인 노출)", type: "boolean", initialValue: false }),

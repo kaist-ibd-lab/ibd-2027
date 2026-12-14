@@ -1,7 +1,7 @@
 import { groq } from "next-sanity";
 
 export const latestPostsQuery = groq`*[_type == "post" && defined(date)] | order(date desc)[0...4] {
-  _id, title, date, description, thumbnail, "slug": slug.current
+  _id, title, date, thumbnail, "slug": slug.current
 }`;
 
 export const projectsQuery = groq`*[_type == "research"] | order(startDate desc) {
@@ -19,16 +19,15 @@ export const publicationsQuery = groq`*[_type == "publication"] | order(order as
 export const siteSettingsQuery = groq`*[_type == "siteSettings"][0] {
   researchAreas, contactEmail, recruitNotice,
   peopleIntro, projectsIntro, publicationsIntro, newsIntro, contactIntro,
-  contactNote, address,
-  footerLabName, footerCopyright, footerContactText, footerLinks[]{ label, url }
+  contactNote, address
 }`;
 
 export const postBySlugQuery = groq`*[_type == "post" && slug.current == $slug][0] {
-  _id, title, date, description, location, thumbnail, body, "slug": slug.current
+  _id, title, date, location, thumbnail, body, "slug": slug.current
 }`;
 
 export const allPostsQuery = groq`*[_type == "post"] | order(date desc) {
-  _id, title, date, description, thumbnail, "slug": slug.current
+  _id, title, date, thumbnail, "slug": slug.current
 }`;
 
 /** 메인 Research Projects: 진행 중인 프로젝트 + Studio에서 Featured 체크한 프로젝트 */

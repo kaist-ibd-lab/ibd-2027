@@ -1,6 +1,12 @@
 import Link from "next/link";
 import { getSiteSettings } from "@/sanity/lib/settings";
 
+const LINKS = [
+  { label: "ibd Youtube", url: "https://www.youtube.com/channel/UC1EITs-W0fYgqrl819kKvvQ/featured" },
+  { label: "Graduate School of Culture Technology", url: "https://ct.kaist.ac.kr/" },
+  { label: "KAIST", url: "https://www.kaist.ac.kr/" },
+];
+
 export async function Footer({ className = "mt-40" }: { className?: string }) {
   const s = await getSiteSettings();
   const address = s.address.replace(/\s*\n\s*/g, " ");
@@ -10,9 +16,9 @@ export async function Footer({ className = "mt-40" }: { className?: string }) {
       <div className={`text-sm font-semibold p-6 ${className}`}>
         <div className="grid md:grid-cols-3">
           <div className="md:col-span-1">
-            <p>{s.footerLabName}</p>
+            <p>Information Based Design Lab, GSCT Kaist</p>
             <p>{address}</p>
-            <p>{s.footerCopyright}</p>
+            <p>Copyright 2026 ibd Lab. All rights reserved.</p>
           </div>
 
           <div>
@@ -22,24 +28,23 @@ export async function Footer({ className = "mt-40" }: { className?: string }) {
                 href={`mailto:${s.contactEmail}`}
                 className="block text-[var(--foreground)] transition-colors hover"
               >
-                {s.footerContactText}
+                If you are interested in our lab, please do not hesitate to
+                contact us.
               </a>
               <p>{s.contactEmail}</p>
             </address>
           </div>
 
           <div className="flex flex-col">
-            {s.footerLinks
-              .filter((l) => l.url && l.label)
-              .map((l) => (
-                <Link
-                  key={l.url}
-                  href={l.url!}
-                  className=" transition-colors hover:text-[var(--foreground)]"
-                >
-                  {l.label}
-                </Link>
-              ))}
+            {LINKS.map((l) => (
+              <Link
+                key={l.url}
+                href={l.url}
+                className=" transition-colors hover:text-[var(--foreground)]"
+              >
+                {l.label}
+              </Link>
+            ))}
           </div>
         </div>
       </div>

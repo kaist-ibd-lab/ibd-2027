@@ -64,9 +64,6 @@ export function PostArticle({ post }: { post: Post }) {
       <h1 className="mt-4 text-3xl font-medium leading-tight tracking-tight md:text-5xl">
         {post.title}
       </h1>
-      {post.description && (
-        <p className="mt-4 text-lg text-[var(--muted)]">{post.description}</p>
-      )}
       {post.thumbnail && (
         // eslint-disable-next-line @next/next/no-img-element
         <img

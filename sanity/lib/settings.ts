@@ -13,14 +13,6 @@ export const DEFAULT_SETTINGS = {
   contactEmail: "jihyunlee@kaist.ac.kr",
   contactNote: "For project inquiries, collaboration proposals, or general questions about our lab.",
   address: "3321, N25, 291 Daehak-ro, Yuseong-gu,\nDaejeon, Republic of Korea",
-  footerLabName: "Information Based Design Lab, GSCT Kaist",
-  footerCopyright: "Copyright 2026 ibd Lab. All rights reserved.",
-  footerContactText: "If you are interested in our lab, please do not hesitate to contact us.",
-  footerLinks: [
-    { label: "ibd Youtube", url: "https://www.youtube.com/channel/UC1EITs-W0fYgqrl819kKvvQ/featured" },
-    { label: "Graduate School of Culture Technology", url: "https://ct.kaist.ac.kr/" },
-    { label: "KAIST", url: "https://www.kaist.ac.kr/" },
-  ],
 };
 
 export type ResolvedSettings = typeof DEFAULT_SETTINGS & SiteSettings;

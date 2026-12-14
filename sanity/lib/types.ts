@@ -5,7 +5,6 @@ export type Post = {
   _id: string;
   title: string;
   date?: string;
-  description?: string;
   location?: string;
   thumbnail?: SanityImageSource;
   body?: PortableTextBlock[];
@@ -57,8 +56,4 @@ export type SiteSettings = {
   contactIntro?: string;
   contactNote?: string;
   address?: string;
-  footerLabName?: string;
-  footerCopyright?: string;
-  footerContactText?: string;
-  footerLinks?: { label?: string; url?: string }[];
 };
