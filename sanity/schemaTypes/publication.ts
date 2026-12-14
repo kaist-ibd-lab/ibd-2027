@@ -59,8 +59,6 @@ export const publication = defineType({
       ],
     }),
     defineField({ name: "link", title: "Link / DOI", description: "DOI 주소(doi.org)가 있으면 이걸 우선해서 DOI ↗ 버튼으로 표시해요.", type: "url" }),
-
-    defineField({ name: "order", title: "Order (같은 카테고리 안에서 작을수록 앞)", type: "number" }),
   ],
   orderings: [{ title: "Year (최신순)", name: "yearDesc", by: [{ field: "year", direction: "desc" }] }],
   preview: {

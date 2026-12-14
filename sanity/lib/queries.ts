@@ -12,7 +12,7 @@ export const peopleQuery = groq`*[_type == "person"] | order(name asc) {
   _id, name, nameKo, roles, background, interests, currentPosition, photo, email, website
 }`;
 
-export const publicationsQuery = groq`*[_type == "publication"] | order(order asc) {
+export const publicationsQuery = groq`*[_type == "publication"] | order(year desc, citation asc) {
   _id, category, citation, citationRich, link
 }`;
 
@@ -38,6 +38,6 @@ export const selectedProjectsQuery = groq`*[_type == "research" && (status == "O
 
 /** 메인 Publications 미리보기: SCI(E)/SSCI 저널 최신 5편 */
 export const latestPublicationsQuery = groq`*[_type == "publication" && category == "Refereed Journals (SCI(E), SSCI)"]
-  | order(order asc)[0...5] {
+  | order(year desc, citation asc)[0...5] {
   _id, category, citation, citationRich, link
 }`;
