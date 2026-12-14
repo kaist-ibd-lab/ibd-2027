@@ -9,7 +9,7 @@ export const projectsQuery = groq`*[_type == "research"] | order(startDate desc)
 }`;
 
 export const peopleQuery = groq`*[_type == "person"] | order(orderRank asc, name asc) {
-  _id, name, nameKo, roles, background, interests, currentPosition, photo, email, website
+  _id, name, nameKo, roles, background, interests, currentPosition, photo, email, cv
 }`;
 
 export const publicationsQuery = groq`*[_type == "publication"] | order(orderRank asc, year desc) {

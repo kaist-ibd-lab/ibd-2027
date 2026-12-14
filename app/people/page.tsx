@@ -17,7 +17,17 @@ const GROUPS: { title: string; roles: string[]; alumni?: boolean }[] = [
   { title: "MS Alumni", roles: ["MS Alumni"], alumni: true },
 ];
 
-function PersonCard({ person, alumni, hideInterests }: { person: Person; alumni?: boolean; hideInterests?: boolean }) {
+function PersonCard({
+  person,
+  alumni,
+  hideInterests,
+  hideCv,
+}: {
+  person: Person;
+  alumni?: boolean;
+  hideInterests?: boolean;
+  hideCv?: boolean;
+}) {
   return (
     <>
       <div className="aspect-[3/4] bg-[var(--border)] mb-4 overflow-hidden">
@@ -46,6 +56,16 @@ function PersonCard({ person, alumni, hideInterests }: { person: Person; alumni?
             </li>
           ))}
         </ul>
+      )}
+      {!hideCv && person.cv && (
+        <a
+          href={person.cv}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-3 inline-block text-sm font-semibold text-[var(--muted)] underline underline-offset-4 transition-colors hover:text-[var(--foreground)]"
+        >
+          CV ↗
+        </a>
       )}
     </>
   );
@@ -86,7 +106,7 @@ export default async function PeoplePage() {
                   members.map((person) => (
                     <div key={person._id} className="grid gap-8 md:grid-cols-3 lg:grid-cols-4 md:gap-x-8">
                       <FadeIn className="max-w-xs md:max-w-none">
-                        <PersonCard person={person} hideInterests />
+                        <PersonCard person={person} hideInterests hideCv />
                       </FadeIn>
                       <FadeIn delay={0.1} className="md:col-span-2 lg:col-span-3">
                         {settings.professorBio && (
@@ -94,16 +114,16 @@ export default async function PeoplePage() {
                             <PortableText value={settings.professorBio} />
                           </div>
                         )}
-                        {(person.email || person.website) && (
+                        {(person.email || person.cv) && (
                           <div className="mt-8 flex flex-wrap gap-x-8 gap-y-2 text-sm font-semibold">
                             {person.email && (
                               <a href={`mailto:${person.email}`} className="underline underline-offset-4 transition-opacity hover:opacity-60">
                                 {person.email}
                               </a>
                             )}
-                            {person.website && (
-                              <a href={person.website} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 transition-opacity hover:opacity-60">
-                                Website →
+                            {person.cv && (
+                              <a href={person.cv} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 transition-opacity hover:opacity-60">
+                                CV ↗
                               </a>
                             )}
                           </div>

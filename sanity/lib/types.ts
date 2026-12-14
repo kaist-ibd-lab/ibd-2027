@@ -33,7 +33,7 @@ export type Person = {
   currentPosition?: string;
   photo?: SanityImageSource;
   email?: string;
-  website?: string;
+  cv?: string;
 };
 
 export type Publication = {

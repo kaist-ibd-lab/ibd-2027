@@ -16,6 +16,14 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://ibd-lab-2027.vercel.app"),
   title: "IBD Lab, KAIST",
   description: "Information Based Design Lab at KAIST GSCT",
+  // 탭 아이콘: 밝은 테마는 검정 로고, 다크 모드는 흰 로고 (배경 투명)
+  icons: {
+    icon: [
+      { url: "/icon-light.png", type: "image/png", media: "(prefers-color-scheme: light)" },
+      { url: "/icon-dark.png", type: "image/png", media: "(prefers-color-scheme: dark)" },
+    ],
+    apple: "/apple-icon.png",
+  },
   keywords: ["design", "information", "data visualization", "research", "lab"],
   authors: [{ name: "IBD Lab" }],
   openGraph: {
