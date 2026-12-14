@@ -11,6 +11,8 @@ interface FadeInProps {
   once?: boolean;
   /** 화면 가장자리에서 얼마나 안쪽에 들어와야 나타날지 */
   margin?: string;
+  /** 움직이는 안쪽 요소에 줄 클래스 (flex 레이아웃 등) */
+  innerClassName?: string;
 }
 
 export function FadeIn({
@@ -20,6 +22,7 @@ export function FadeIn({
   className = "",
   once = false,
   margin = "-100px",
+  innerClassName,
 }: FadeInProps) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once, margin: margin as `${number}px` });
@@ -37,6 +40,7 @@ export function FadeIn({
   return (
     <div ref={ref} className={className}>
       <motion.div
+        className={innerClassName}
         initial={{
           opacity: 0,
           y: directions[direction].y,

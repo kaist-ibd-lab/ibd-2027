@@ -6,10 +6,10 @@ import { FadeIn } from "../components/FadeIn";
 export default async function ContactPage() {
   const settings = await getSiteSettings();
   return (
-    <div className="min-h-screen bg-[var(--background)] md:flex md:h-screen md:flex-col">
+    <div className="min-h-screen bg-[var(--background)] md:flex md:min-h-svh md:flex-col">
       <Header />
 
-      <main className="pt-24 md:flex md:min-h-0 md:flex-1 md:flex-col">
+      <main className="pt-24 md:flex md:flex-1 md:flex-col">
         <section className="mx-auto w-full max-w-6xl px-6 pt-8 pb-8 md:px-8 md:pt-24">
           <FadeIn>
             <p className="font-mono text-xs tracking-wide uppercase text-[var(--muted)] mb-4">
@@ -21,9 +21,9 @@ export default async function ContactPage() {
           </FadeIn>
         </section>
 
-        <section className="border-t border-[var(--border)] md:min-h-0 md:flex-1">
-          <div className="mx-auto max-w-6xl px-6 pt-12 pb-24 md:h-full md:px-8 md:pb-0">
-            <div className="grid gap-16 md:h-full md:grid-cols-2">
+        <section className="border-t border-[var(--border)] md:flex md:flex-1 md:flex-col">
+          <div className="mx-auto w-full max-w-6xl px-6 pt-12 pb-24 md:flex md:flex-1 md:flex-col md:px-8 md:pb-0">
+            <div className="grid gap-16 md:flex-1 md:grid-cols-2">
               <FadeIn>
                 <p className="font-mono text-xs tracking-wide uppercase text-[var(--muted)] mb-6">
                   Inquiries
@@ -39,7 +39,7 @@ export default async function ContactPage() {
                 </p>
               </FadeIn>
 
-              <FadeIn delay={0.1} className="md:flex md:min-h-0 md:flex-col">
+              <FadeIn delay={0.1} className="md:flex md:flex-col" innerClassName="md:flex md:flex-1 md:flex-col">
                 <p className="font-mono text-xs tracking-wide uppercase text-[var(--muted)] mb-6">
                   Location
                 </p>
