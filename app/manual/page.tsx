@@ -137,12 +137,18 @@ export default function ManualPage() {
             IBD Lab 웹사이트 관리자 매뉴얼
           </h1>
           <p className="mt-3 text-sm text-[var(--muted)]">작성자 장은아</p>
-          <p className="mt-6 text-sm text-[var(--muted)]">
-            관리자 화면{" "}
-            <a href={STUDIO_URL} target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:text-[var(--foreground)]">
-              ibd-lab-2027.vercel.app/studio
-            </a>
-          </p>
+          <a
+            href={STUDIO_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="group mt-8 flex max-w-xl items-center justify-between gap-4 border border-[var(--foreground)] px-5 py-4 transition-colors hover:bg-[var(--foreground)] hover:text-[var(--background)]"
+          >
+            <span>
+              <span className="block text-sm font-semibold">관리자 페이지</span>
+              <span className="mt-1 block text-lg md:text-xl">ibd-lab-2027.vercel.app/studio</span>
+            </span>
+            <span aria-hidden className="text-2xl">↗</span>
+          </a>
           <nav className="mt-10 flex flex-wrap gap-x-5 gap-y-2 text-sm">
             {TOC.map(([id, label], i) => (
               <a key={id} href={`#${id}`} className="transition-opacity hover:opacity-60">
@@ -152,7 +158,7 @@ export default function ManualPage() {
             ))}
           </nav>
           <Note>
-            <b>한 줄 요약</b> — Studio에서 고치고 오른쪽 아래 <b>Publish</b>를 누르면 약 1분 뒤 사이트에 반영돼요. Publish를 누르지 않으면 사이트는 바뀌지 않아요.
+            Studio에서 고치고 오른쪽 아래 <b>Publish</b>를 누르면 약 1분 뒤 사이트에 반영돼요. Publish를 누르지 않으면 사이트는 바뀌지 않아요.
           </Note>
         </section>
 
