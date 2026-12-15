@@ -1,4 +1,5 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
+import { imageDescription, imageOptions, imageSizeRule } from "./imageLimit";
 import { orderRankField, orderRankOrdering } from "@sanity/orderable-document-list";
 import { PERSON_ROLES } from "./constants";
 
@@ -9,7 +10,7 @@ export const person = defineType({
   fields: [
     defineField({ name: "name", title: "Name (EN)", type: "string", validation: (r) => r.required() }),
     defineField({ name: "nameKo", title: "Name (KO)", type: "string" }),
-    defineField({ name: "photo", title: "Photo", type: "image", options: { hotspot: true } }),
+    defineField({ name: "photo", title: "Photo", type: "image", description: imageDescription, options: imageOptions, validation: imageSizeRule }),
     defineField({
       name: "roles",
       title: "Roles",

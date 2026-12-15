@@ -1,4 +1,5 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
+import { imageDescription, imageOptions, imageSizeRule } from "./imageLimit";
 
 export const research = defineType({
   name: "research",
@@ -24,7 +25,7 @@ export const research = defineType({
       of: [defineArrayMember({ type: "string" })],
       options: { layout: "tags" },
     }),
-    defineField({ name: "thumbnail", title: "Thumbnail", type: "image", options: { hotspot: true } }),
+    defineField({ name: "thumbnail", title: "Thumbnail", type: "image", description: imageDescription, options: imageOptions, validation: imageSizeRule }),
     defineField({
       name: "videoUrl",
       title: "Video (YouTube URL)",

@@ -69,5 +69,4 @@ export const structure: StructureResolver = (S, context) =>
               S.documentTypeListItem("publication").title("All publications"),
             ]),
         ),
-      S.documentTypeListItem("video"),
     ]);

@@ -4,7 +4,6 @@ import { person } from "./person";
 import { research } from "./research";
 import { publication } from "./publication";
 import { post } from "./post";
-import { video } from "./video";
 import { siteSettings } from "./siteSettings";
 
 export const schemaTypes: SchemaTypeDefinition[] = [
@@ -13,6 +12,5 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   research,
   person,
   publication,
-  video,
   blockContent,
 ];

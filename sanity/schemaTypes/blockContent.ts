@@ -1,4 +1,5 @@
 import { defineArrayMember, defineType } from "sanity";
+import { imageOptions, imageSizeRule } from "./imageLimit";
 
 /** 본문(리치텍스트) — 문단, 제목, 목록, 링크, 이미지 */
 export const blockContent = defineType({
@@ -17,7 +18,8 @@ export const blockContent = defineType({
     }),
     defineArrayMember({
       type: "image",
-      options: { hotspot: true },
+      options: imageOptions,
+      validation: imageSizeRule,
       fields: [{ name: "caption", title: "Caption", type: "string" }],
     }),
   ],

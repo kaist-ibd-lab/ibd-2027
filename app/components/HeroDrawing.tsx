@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 
 /**
  * 첫 화면 배경의 도면 같은 선 그래픽.
@@ -15,7 +16,8 @@ const ERASE_START = 7.2; // 지우기 시작 시점
 const SPEED = 1.5; // 전체 재생 속도 배율 (클수록 빠름)
 
 type Line = { x1: string; y1: string; x2: string; y2: string; dashed?: boolean };
-type Circle = { cx: string; cy: string; r: string };
+/** r: % 문자열, 또는 { w } = 화면 폭 대비 비율(기준선에 정확히 닿게 할 때) */
+type Circle = { cx: string; cy: string; r: string | { w: number } };
 type Label = { x: string; y: string; text: string; anchor?: "start" | "middle" | "end" };
 
 type Item =
@@ -31,7 +33,9 @@ const ITEMS: Item[] = [
   { kind: "line", at: 1.0, x1: "0%", y1: "78%", x2: "100%", y2: "78%" },
   { kind: "line", at: 1.4, x1: "40%", y1: "8%", x2: "40%", y2: "92%" },
   // 원과 대각선
-  { kind: "circle", at: 2.0, cx: "70%", cy: "24%", r: "14%" },
+  // 동심원: 안쪽은 오른쪽 점선 치수선(84%)에, 바깥은 왼쪽 기준선(40%)에 닿음
+  { kind: "circle", at: 2.0, cx: "70%", cy: "24%", r: { w: 0.14 } },
+  { kind: "circle", at: 2.3, cx: "70%", cy: "24%", r: { w: 0.3 } },
   { kind: "line", at: 2.6, x1: "40%", y1: "78%", x2: "70%", y2: "24%" },
   { kind: "circle", at: 3.0, cx: "40%", cy: "78%", r: "0.9%" },
   { kind: "circle", at: 3.1, cx: "70%", cy: "24%", r: "0.9%" },
@@ -65,9 +69,20 @@ function timing(at: number, index: number) {
 
 export function HeroDrawing() {
   const reduce = useReducedMotion();
+  const ref = useRef<SVGSVGElement>(null);
+  const [width, setWidth] = useState(0);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([e]) => setWidth(e.contentRect.width));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   return (
     <svg
+      ref={ref}
       aria-hidden
       className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-svh w-full md:bottom-0 md:h-full text-[var(--foreground)] opacity-30"
       fill="none"
@@ -109,7 +124,9 @@ export function HeroDrawing() {
         }
         if (item.kind === "circle") {
           const { cx, cy, r } = item;
-          return <motion.circle key={i} cx={cx} cy={cy} r={r} vectorEffect="non-scaling-stroke" {...draw} />;
+          const radius = typeof r === "string" ? r : width * r.w;
+          if (!radius) return null; // 폭을 재기 전에는 그리지 않음
+          return <motion.circle key={i} cx={cx} cy={cy} r={radius} vectorEffect="non-scaling-stroke" {...draw} />;
         }
         return (
           <motion.text
