@@ -279,7 +279,7 @@ export default function ManualPage() {
             Projects 페이지에는 전체가 <b>시작일 최신순</b>으로, 메인 <b>Research Projects</b>에는 <b>진행 중(Ongoing)</b> 프로젝트와 <b>Featured</b>를 켠 프로젝트가 나와요.
           </P>
           <Pair>
-            <Shot src="08.jpg" caption="Title, Slug, Status(Ongoing / Finished)" />
+            <Shot src="08.jpg" caption="Title, Status(Ongoing / Finished)" />
             <Shot src="09.jpg" caption="Start, End, Granted by, Keywords" />
           </Pair>
           <Shot
@@ -299,7 +299,6 @@ export default function ManualPage() {
               ["Thumbnail", "썸네일. 없으면 YouTube 영상 썸네일 → 그것도 없으면 기본 그래픽"],
               ["Video", "YouTube 주소 (선택)"],
               ["Featured", "Finished 프로젝트를 메인에 보여줄지"],
-              ["Slug, Body", "현재 사이트에 표시되지 않음 (비워도 괜찮아요)", true],
             ]}
           />
         </Section>
@@ -337,7 +336,7 @@ export default function ManualPage() {
         {/* 07 */}
         <Section id="publications" no="07" title="Publications">
           <P>
-            카테고리 4개로 나뉘어 있어요. 기본은 최신순이고, 새로 만든 논문은 <b>목록 맨 위</b>에 들어가요. 점 6개를 끌어서 순서를 바꿀 수 있어요.
+            카테고리 4개로 나뉘어 있어요. 기본은 최신순이고, 점 6개를 끌어서 순서를 바꿀 수 있어요.
           </P>
           <Shot
             src="16.jpg"
@@ -366,7 +365,6 @@ export default function ManualPage() {
         <Section id="unused" no="08" title="사이트에 쓰이지 않는 항목">
           <P>아래는 Studio에는 있지만 지금 사이트에는 나오지 않아요. 고쳐도 사이트는 바뀌지 않아요.</P>
           <List>
-            <li>Project → <b>Slug, Body</b></li>
             <li>Publications → <b>Year, Authors, Title, Venue, Index</b> (Studio 정리용)</li>
           </List>
         </Section>

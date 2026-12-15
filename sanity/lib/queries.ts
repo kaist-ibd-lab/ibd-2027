@@ -5,7 +5,7 @@ export const latestPostsQuery = groq`*[_type == "post" && defined(date)] | order
 }`;
 
 export const projectsQuery = groq`*[_type == "research"] | order(startDate desc) {
-  _id, title, status, startDate, endDate, funder, keywords, thumbnail, videoUrl, "slug": slug.current
+  _id, title, status, startDate, endDate, funder, keywords, thumbnail, videoUrl
 }`;
 
 export const peopleQuery = groq`*[_type == "person"] | order(orderRank asc, name asc) {
