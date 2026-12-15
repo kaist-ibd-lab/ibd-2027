@@ -120,7 +120,6 @@ const TOC = [
   ["project", "Project"],
   ["people", "People"],
   ["publications", "Publications"],
-  ["unused", "사이트에 쓰이지 않는 항목"],
   ["faq", "자주 묻는 질문"],
 ] as const;
 
@@ -137,6 +136,7 @@ export default function ManualPage() {
           <h1 className="max-w-3xl text-2xl font-medium tracking-tight md:text-3xl">
             IBD Lab 웹사이트 관리자 매뉴얼
           </h1>
+          <p className="mt-3 text-sm text-[var(--muted)]">작성자 장은아</p>
           <p className="mt-6 text-sm text-[var(--muted)]">
             관리자 화면{" "}
             <a href={STUDIO_URL} target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:text-[var(--foreground)]">
@@ -178,7 +178,7 @@ export default function ManualPage() {
             head={["메뉴", "사이트의 어디에 나오나"]}
             rows={[
               ["Site Settings", "교수님 소개, 연락처, 주소, 연구 분야, 각 페이지 상단 문구"],
-              ["Latest News", "메인 Latest News, News 페이지와 상세 팝업"],
+              ["Latest News", "메인 Latest News, News 페이지와 팝업"],
               ["Project", "메인 Research Projects, Projects 페이지"],
               ["People", "People 페이지 (그룹별 순서)"],
               ["Publications", "Publications 페이지, 메인 Publications"],
@@ -260,11 +260,11 @@ export default function ManualPage() {
           <FieldTable
             rows={[
               ["Title", "제목. 메인 썸네일 위에 표시 (필수)"],
-              ["Slug", <>상세 주소용 이름. <b>Generate</b>로 제목에서 자동 생성. 비어 있으면 상세 팝업이 열리지 않아요</>],
+              ["Slug", <>팝업 주소용 이름. <b>Generate</b>로 제목에서 자동 생성. 비어 있으면 팝업이 열리지 않아요</>],
               ["Date", "날짜. 새 소식을 만들면 오늘 날짜가 미리 채워져요. 지난 행사면 행사 날짜로 바꿔요. 메인·목록 정렬 기준"],
-              ["Location", "장소. 상세 팝업에 표시"],
+              ["Location", "장소. 팝업에 표시"],
               ["Thumbnail", "썸네일 사진. 없으면 기본 그래픽으로 표시"],
-              ["Body", "본문. 상세 팝업에 표시. 글, 굵게, 링크, 이미지 가능"],
+              ["Body", "본문. 팝업에 표시. 글, 굵게, 링크, 이미지 가능"],
             ]}
           />
           <Pair>
@@ -356,26 +356,18 @@ export default function ManualPage() {
               ["Category", "4개 중 하나. 바꾸면 해당 카테고리 목록으로 옮겨가요"],
               ["Citation", <><b>사이트에 표시되는 인용문.</b> 저자, 연도, 제목, 학술지, 권호, 지수까지 한 문장으로</>],
               ["Link / DOI", "인용문 끝 버튼. doi.org 주소면 “DOI ↗”, 아니면 “Link ↗”"],
-              ["Year, Title 등", "Studio 목록 정리용. 사이트에는 Citation만 나와요", true],
+              ["Year", "Studio 목록 표시·정렬용. 사이트에는 Citation만 나와요", true],
             ]}
           />
         </Section>
 
         {/* 08 */}
-        <Section id="unused" no="08" title="사이트에 쓰이지 않는 항목">
-          <P>아래는 Studio에는 있지만 지금 사이트에는 나오지 않아요. 고쳐도 사이트는 바뀌지 않아요.</P>
-          <List>
-            <li>Publications → <b>Year, Authors, Title, Venue, Index</b> (Studio 정리용)</li>
-          </List>
-        </Section>
-
-        {/* 09 */}
-        <Section id="faq" no="09" title="자주 묻는 질문">
+        <Section id="faq" no="08" title="자주 묻는 질문">
           <H3>Publish 했는데 사이트가 그대로예요.</H3>
           <P>1분 정도 기다린 뒤 새로고침해 보세요. 그래도 그대로면 편집 화면에 노란 Draft가 남아 있는지 확인하고 다시 Publish 하세요.</P>
           <H3>메인에 소식이 안 나와요.</H3>
           <P>메인에는 날짜가 가장 최근인 소식 3개만 나와요. Publish 했는지, Date가 다른 소식보다 오래되지 않았는지 확인해 보세요.</P>
-          <H3>소식을 눌러도 상세가 안 열려요.</H3>
+          <H3>소식을 눌러도 팝업이 안 열려요.</H3>
           <P>Slug가 비어 있어요. Slug 칸의 Generate를 누르고 Publish 하세요.</P>
           <H3>사람이 두 그룹에 나와요.</H3>
           <P>Roles에 두 개가 체크돼 있어서 그래요. 의도한 게 아니면 하나를 풀어 주세요.</P>

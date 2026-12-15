@@ -20,11 +20,7 @@ export const publication = defineType({
       options: { list: PUBLICATION_CATEGORIES },
       validation: (r) => r.required(),
     }),
-    defineField({ name: "year", title: "Year", type: "number" }),
-    defineField({ name: "authors", title: "Authors", type: "string" }),
-    defineField({ name: "title", title: "Title", type: "string" }),
-    defineField({ name: "venue", title: "Venue & details", description: "학술지/학회명, 권호, 페이지", type: "string" }),
-    defineField({ name: "index", title: "Index", description: "예: SCIE (IF=3.4)", type: "string" }),
+    defineField({ name: "year", title: "Year", description: "Studio 목록 표시·정렬용 (사이트에는 안 보여요)", type: "number" }),
     defineField({
       name: "citationRich",
       title: "Citation",
@@ -58,10 +54,9 @@ export const publication = defineType({
   ],
   orderings: [orderRankOrdering, { title: "Year (최신순)", name: "yearDesc", by: [{ field: "year", direction: "desc" }] }],
   preview: {
-    select: { title: "title", citation: "citationRich", year: "year", category: "category" },
-    prepare: ({ title, citation, year, category }) => ({
+    select: { citation: "citationRich", year: "year", category: "category" },
+    prepare: ({ citation, year, category }) => ({
       title:
-        title ||
         (citation as { children?: { text?: string }[] }[] | undefined)
           ?.flatMap((b) => b.children?.map((c) => c.text) ?? [])
           .join("") ||
