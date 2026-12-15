@@ -302,7 +302,7 @@ export default function ManualPage() {
               ["Start / End", "기간. 끝난 프로젝트는 End의 연도가 표시돼요"],
               ["Granted by", "지원 기관"],
               ["Keywords", "키워드. 입력 후 Enter로 하나씩 추가"],
-              ["Thumbnail", "썸네일. 없으면 YouTube 영상 썸네일 → 그것도 없으면 기본 그래픽"],
+              ["Thumbnail", "썸네일. 없으면 YouTube 영상 썸네일"],
               ["Video", "YouTube 주소 (선택)"],
               ["Featured", "Finished 프로젝트를 메인에 보여줄지"],
             ]}
