@@ -74,7 +74,7 @@ function FieldTable({ rows, head = ["항목", "설명"] }: { rows: [ReactNode, R
 }
 
 function Note({ children }: { children: ReactNode }) {
-  return <div className="my-6 border border-[var(--foreground)] px-4 py-3 text-sm leading-relaxed">{children}</div>;
+  return <div className="my-6 border border-[var(--foreground)]/20 px-4 py-3 text-sm leading-relaxed">{children}</div>;
 }
 
 function H3({ children }: { children: ReactNode }) {
