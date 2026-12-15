@@ -1,7 +1,7 @@
 import type { ImageRule, ImageValue } from "sanity";
 
 /** 이미지 한 장의 최대 용량(MB). 넘으면 Publish가 막혀요. */
-export const MAX_IMAGE_MB = 3;
+export const MAX_IMAGE_MB = 10;
 
 /** 올릴 수 있는 형식 (용량 큰 TIFF·HEIC 등 차단) */
 const ACCEPT = "image/jpeg,image/png,image/webp";

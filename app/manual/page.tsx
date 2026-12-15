@@ -222,7 +222,7 @@ export default function ManualPage() {
           <H3>이미지 넣기</H3>
           <List>
             <li>이미지 칸에 파일을 끌어다 놓거나 <b>Upload</b>를 눌러요.</li>
-            <li><b>JPG·PNG·WebP, 3MB 이하</b>만 올릴 수 있어요. 넘으면 빨간 경고가 뜨고 Publish가 막혀요. 가로 2000px 정도로 줄여서 다시 올려 주세요.</li>
+            <li><b>JPG·PNG·WebP, 10MB 이하</b>만 올릴 수 있어요. 넘으면 빨간 경고가 뜨고 Publish가 막혀요. 가로 2000px 정도로 줄여서 다시 올려 주세요.</li>
             <li>
               이미지 오른쪽 위 자르기 아이콘으로 <b>Crop</b>(잘라낼 영역)과 <b>Hotspot</b>(꼭 보여야 할 부분)을 정할 수 있어요. 사이트 썸네일이 정사각형·16:9 등으로 잘릴 때 이 기준을 써요.
             </li>
