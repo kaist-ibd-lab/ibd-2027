@@ -158,7 +158,7 @@ export default function ManualPage() {
             ))}
           </nav>
           <Note>
-            Studio에서 고치고 오른쪽 아래 <b>Publish</b>를 누르면 약 1분 뒤 사이트에 반영돼요. Publish를 누르지 않으면 사이트는 바뀌지 않아요.
+            수정 후 오른쪽 아래 <b>Publish</b>를 누르면 약 1분 뒤 사이트에 반영돼요. Publish를 누르지 않으면 사이트는 바뀌지 않아요.
           </Note>
         </section>
 
