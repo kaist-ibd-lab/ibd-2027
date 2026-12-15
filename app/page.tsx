@@ -141,7 +141,7 @@ export default async function Home() {
           <FadeInStagger className="grid w-full grid-cols-1 gap-3 sm:grid-cols-3 md:gap-6">
             {news.slice(0, 3).map((item) => (
               <FadeInStaggerItem key={item._id} className="group">
-                <Link href={`/news/${item.slug}`} scroll={false} className="block relative w-full aspect-[16/9] sm:aspect-square overflow-hidden bg-gray-300">
+                <Link href={`/news/${item.slug}`} scroll={false} className="block relative w-full aspect-square overflow-hidden bg-gray-300">
                   {!item.thumbnail && <DefaultThumbnail className="absolute inset-0" />}
                   {item.thumbnail && (
                     <>
@@ -156,10 +156,10 @@ export default async function Home() {
                     </>
                   )}
                   <div className="relative flex h-full flex-col justify-between p-3 md:p-4 text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.45)]">
-                    <h3 className="font-semibold text-base leading-tight line-clamp-3 sm:text-sm sm:line-clamp-4 md:text-lg md:leading-tight md:line-clamp-5">
+                    <h3 className="font-semibold text-lg leading-tight line-clamp-5 sm:text-sm sm:line-clamp-4 md:text-lg md:leading-tight md:line-clamp-5">
                       {item.title}
                     </h3>
-                    <p className="self-end font-semibold text-base sm:text-sm md:text-lg">
+                    <p className="self-end font-semibold text-lg sm:text-sm md:text-lg">
                       {formatDate(item.date)}
                     </p>
                   </div>
