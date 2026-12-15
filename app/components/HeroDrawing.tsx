@@ -14,7 +14,7 @@ const ERASE = 1.2; // 선 하나가 지워지는 시간
 const ERASE_START = 7.2; // 지우기 시작 시점
 const SPEED = 1.5; // 전체 재생 속도 배율 (클수록 빠름)
 
-type Line = { x1: string; y1: string; x2: string; y2: string };
+type Line = { x1: string; y1: string; x2: string; y2: string; dashed?: boolean };
 type Circle = { cx: string; cy: string; r: string };
 type Label = { x: string; y: string; text: string; anchor?: "start" | "middle" | "end" };
 
@@ -36,10 +36,10 @@ const ITEMS: Item[] = [
   { kind: "circle", at: 3.0, cx: "40%", cy: "78%", r: "0.9%" },
   { kind: "circle", at: 3.1, cx: "70%", cy: "24%", r: "0.9%" },
   // 치수선
-  { kind: "line", at: 3.4, x1: "40%", y1: "13%", x2: "70%", y2: "13%" },
+  { kind: "line", at: 3.4, x1: "40%", y1: "13%", x2: "70%", y2: "13%", dashed: true },
   { kind: "line", at: 3.5, x1: "40%", y1: "11%", x2: "40%", y2: "15%" },
   { kind: "line", at: 3.5, x1: "70%", y1: "11%", x2: "70%", y2: "15%" },
-  { kind: "line", at: 3.8, x1: "84%", y1: "24%", x2: "84%", y2: "78%" },
+  { kind: "line", at: 3.8, x1: "84%", y1: "24%", x2: "84%", y2: "78%", dashed: true },
   { kind: "line", at: 3.9, x1: "82.5%", y1: "24%", x2: "85.5%", y2: "24%" },
   { kind: "line", at: 3.9, x1: "82.5%", y1: "78%", x2: "85.5%", y2: "78%" },
   // 표기
@@ -92,7 +92,19 @@ export function HeroDrawing() {
             };
 
         if (item.kind === "line") {
-          const { x1, y1, x2, y2 } = item;
+          const { x1, y1, x2, y2, dashed } = item;
+          if (dashed) {
+            // 점선은 pathLength와 겹치므로, 그려지는 실선을 마스크로 써서 점선을 드러낸다
+            const id = `hero-dash-${i}`;
+            return (
+              <g key={i}>
+                <mask id={id} maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%">
+                  <motion.line x1={x1} y1={y1} x2={x2} y2={y2} stroke="white" strokeWidth={4} {...draw} />
+                </mask>
+                <line x1={x1} y1={y1} x2={x2} y2={y2} strokeDasharray="4 4" mask={`url(#${id})`} />
+              </g>
+            );
+          }
           return <motion.line key={i} x1={x1} y1={y1} x2={x2} y2={y2} vectorEffect="non-scaling-stroke" {...draw} />;
         }
         if (item.kind === "circle") {
