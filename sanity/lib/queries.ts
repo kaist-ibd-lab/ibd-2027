@@ -19,7 +19,8 @@ export const publicationsQuery = groq`*[_type == "publication"] | order(orderRan
 export const siteSettingsQuery = groq`*[_type == "siteSettings"][0] {
   researchAreas, contactEmail,
   peopleIntro, projectsIntro, publicationsIntro, newsIntro, contactIntro,
-  contactNote, address, professorBio
+  contactNote, address, professorBio,
+  "socialLinks": socialLinks[defined(label) && defined(url)]{ label, url }
 }`;
 
 export const postBySlugQuery = groq`*[_type == "post" && slug.current == $slug][0] {

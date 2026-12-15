@@ -36,7 +36,7 @@ export default async function PublicationsPage() {
             <p className="font-mono text-xs tracking-wide uppercase text-[var(--muted)] mb-4">
               Publications
             </p>
-            <h1 className="max-w-3xl text-2xl md:text-3xl font-medium tracking-tight whitespace-pre-line">
+            <h1 className="max-w-3xl text-2xl md:text-3xl font-medium tracking-tight">
               {settings.publicationsIntro}
             </h1>
           </FadeIn>

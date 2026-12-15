@@ -13,6 +13,12 @@ export const DEFAULT_SETTINGS = {
   contactEmail: "jihyunlee@kaist.ac.kr",
   contactNote: "For project inquiries, collaboration proposals, or general questions about our lab.",
   address: "3321, N25, 291 Daehak-ro, Yuseong-gu,\nDaejeon, Republic of Korea",
+  /** 푸터 링크 (Studio Social links가 비어 있을 때만) */
+  socialLinks: [
+    { label: "IBD YouTube", url: "https://www.youtube.com/channel/UC1EITs-W0fYgqrl819kKvvQ" },
+    { label: "Graduate School of Culture Technology, KAIST", url: "https://ct.kaist.ac.kr/" },
+    { label: "KAIST", url: "https://www.kaist.ac.kr/" },
+  ] as { label: string; url: string }[],
 };
 
 export type ResolvedSettings = typeof DEFAULT_SETTINGS & SiteSettings;

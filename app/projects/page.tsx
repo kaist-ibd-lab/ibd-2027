@@ -30,7 +30,7 @@ export default async function ProjectsPage() {
             <p className="font-mono text-xs tracking-wide uppercase text-[var(--muted)] mb-4">
               Projects
             </p>
-            <h1 className="max-w-3xl text-2xl md:text-3xl font-medium tracking-tight whitespace-pre-line">
+            <h1 className="max-w-3xl text-2xl md:text-3xl font-medium tracking-tight">
               {settings.projectsIntro}
             </h1>
           </FadeIn>

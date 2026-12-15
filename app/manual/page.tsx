@@ -238,14 +238,14 @@ export default function ManualPage() {
               ["Contact note", "Contact 페이지 메일 주소 아래 안내 문구"],
               ["Address", "Contact 페이지 Location, 푸터 주소"],
               ["Research areas", "메인 두 번째 섹션의 연구 분야 목록. 드래그로 순서 변경"],
-              ["Social links", "현재 사이트에 표시되지 않음 (푸터 링크는 코드에 고정)", true],
+              ["Social links", "푸터 오른쪽 링크 목록. 위아래로 끌어 순서 변경"],
               ["○○ 페이지 상단 문구", "People, Projects, Publications, News, Contact 각 페이지 맨 위 큰 문장"],
             ]}
           />
           <Shot
             src="03.jpg"
             marks={[{ l: 35.6, t: 59.5, w: 56, h: 34 }]}
-            caption="페이지 상단 문구는 Site Settings 맨 아래에 있어요. 줄바꿈하면 사이트에서도 줄이 바뀌어요."
+            caption="페이지 상단 문구는 Site Settings 맨 아래에 있어요. 한 줄로만 입력할 수 있어요."
           />
           <Note>칸을 비워 두면 사이트는 미리 정해둔 기본 문구를 보여줘요. 글자를 지워도 빈칸으로 나오지 않아요.</Note>
         </Section>
@@ -366,7 +366,6 @@ export default function ManualPage() {
         <Section id="unused" no="08" title="사이트에 쓰이지 않는 항목">
           <P>아래는 Studio에는 있지만 지금 사이트에는 나오지 않아요. 고쳐도 사이트는 바뀌지 않아요.</P>
           <List>
-            <li>Site Settings → <b>Social links</b></li>
             <li>Project → <b>Slug, Body</b></li>
             <li>Publications → <b>Year, Authors, Title, Venue, Index</b> (Studio 정리용)</li>
           </List>

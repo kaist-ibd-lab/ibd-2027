@@ -57,4 +57,5 @@ export type SiteSettings = {
   contactNote?: string;
   address?: string;
   professorBio?: PortableTextBlock[];
+  socialLinks?: { label: string; url: string }[];
 };

@@ -2,12 +2,6 @@ import Link from "next/link";
 import { getSiteSettings } from "@/sanity/lib/settings";
 import { ArrowUpRight } from "./ArrowUpRight";
 
-const LINKS = [
-  { label: "ibd Youtube", url: "https://www.youtube.com/channel/UC1EITs-W0fYgqrl819kKvvQ/featured" },
-  { label: "Graduate School of Culture Technology", url: "https://ct.kaist.ac.kr/" },
-  { label: "KAIST", url: "https://www.kaist.ac.kr/" },
-];
-
 export async function Footer({ className = "mt-40" }: { className?: string }) {
   const s = await getSiteSettings();
   const address = s.address.replace(/\s*\n\s*/g, " ");
@@ -37,7 +31,7 @@ export async function Footer({ className = "mt-40" }: { className?: string }) {
           </div>
 
           <div className="flex flex-wrap gap-x-4 md:flex-col md:gap-x-0">
-            {LINKS.map((l) => (
+            {s.socialLinks.map((l) => (
               <Link
                 key={l.url}
                 href={l.url}

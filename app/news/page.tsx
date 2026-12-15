@@ -26,7 +26,7 @@ export default async function NewsPage() {
             <p className="font-mono text-xs tracking-wide uppercase text-[var(--muted)] mb-4">
               News
             </p>
-            <h1 className="max-w-3xl text-2xl md:text-3xl font-medium tracking-tight whitespace-pre-line">
+            <h1 className="max-w-3xl text-2xl md:text-3xl font-medium tracking-tight">
               {settings.newsIntro}
             </h1>
           </FadeIn>
