@@ -39,13 +39,10 @@ const ITEMS: Item[] = [
   { kind: "line", at: 3.4, x1: "40%", y1: "13%", x2: "70%", y2: "13%" },
   { kind: "line", at: 3.5, x1: "40%", y1: "11%", x2: "40%", y2: "15%" },
   { kind: "line", at: 3.5, x1: "70%", y1: "11%", x2: "70%", y2: "15%" },
-  { kind: "label", at: 4.0, x: "55%", y: "11.5%", text: "4800", anchor: "middle" },
   { kind: "line", at: 3.8, x1: "84%", y1: "24%", x2: "84%", y2: "78%" },
   { kind: "line", at: 3.9, x1: "82.5%", y1: "24%", x2: "85.5%", y2: "24%" },
   { kind: "line", at: 3.9, x1: "82.5%", y1: "78%", x2: "85.5%", y2: "78%" },
-  { kind: "label", at: 4.4, x: "85.5%", y: "51%", text: "3200", anchor: "start" },
   // 표기
-  { kind: "label", at: 4.6, x: "71%", y: "8.5%", text: "Ø 2400", anchor: "start" },
   { kind: "label", at: 4.8, x: "1.5%", y: "22.5%", text: "A", anchor: "start" },
   { kind: "label", at: 4.9, x: "1.5%", y: "76.5%", text: "B", anchor: "start" },
 ];
