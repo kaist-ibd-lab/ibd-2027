@@ -74,7 +74,7 @@ function FieldTable({ rows, head = ["항목", "설명"] }: { rows: [ReactNode, R
 }
 
 function Note({ children }: { children: ReactNode }) {
-  return <div className="my-6 border border-[var(--foreground)]/20 px-4 py-3 text-sm leading-relaxed">{children}</div>;
+  return <div className="my-6 border border-[var(--foreground)] px-4 py-3 text-sm leading-relaxed">{children}</div>;
 }
 
 function H3({ children }: { children: ReactNode }) {
@@ -89,16 +89,12 @@ function List({ children }: { children: ReactNode }) {
   return <ul className="mb-4 list-disc space-y-1.5 pl-5 text-base leading-relaxed">{children}</ul>;
 }
 
-function K({ children }: { children: ReactNode }) {
-  return <code className="rounded bg-black/[0.06] px-1.5 py-0.5 text-[0.9em]">{children}</code>;
-}
-
 /** 섹션: 왼쪽 번호·제목, 오른쪽 내용 (다른 페이지와 같은 12칸 그리드) */
 function Section({ id, no, title, children }: { id: string; no: string; title: string; children: ReactNode }) {
   return (
     <section id={id} className="scroll-mt-16">
       <div className="mx-auto max-w-6xl px-6 md:px-8">
-        <div className="grid gap-8 border-t border-[var(--foreground)]/20 pt-12 pb-24 md:grid-cols-12 md:gap-12">
+        <div className="grid gap-8 border-t border-[var(--foreground)] pt-12 pb-24 md:grid-cols-12 md:gap-12">
           <div className="md:col-span-4">
             <h2 className="text-2xl font-medium tracking-tight md:sticky md:top-24 md:text-3xl">
               <span className="mr-3">{no}</span>
@@ -136,12 +132,12 @@ export default function ManualPage() {
           <h1 className="max-w-3xl text-2xl font-medium tracking-tight md:text-3xl">
             IBD Lab 웹사이트 관리자 매뉴얼
           </h1>
-          <p className="mt-3 text-sm text-[var(--muted)]">작성자 장은아</p>
+          <p className="mt-3 text-lg md:text-xl">작성자 장은아</p>
           <a
             href={STUDIO_URL}
             target="_blank"
             rel="noreferrer"
-            className="group mt-8 flex max-w-xl items-center justify-between gap-4 border border-[var(--foreground)] px-5 py-4 transition-colors hover:bg-[var(--foreground)] hover:text-[var(--background)]"
+            className="group mt-8 flex max-w-xl items-center justify-between gap-4 bg-[var(--foreground)] px-5 py-4 text-[var(--background)] transition-opacity hover:opacity-80"
           >
             <span>
               <span className="block text-sm font-semibold">관리자 페이지</span>
@@ -381,9 +377,6 @@ export default function ManualPage() {
           <P>사이트 코드가 바뀌어서 예전 칸이 남아 있다는 뜻이에요. 새로고침해 보고, 그래도 보이면 웹사이트 담당자에게 알려 주세요. 임의로 지우지 마세요.</P>
           <H3>로그인이 안 돼요 / 메뉴가 안 보여요.</H3>
           <P>IBD Google 계정으로 로그인했는지 확인하세요.</P>
-          <p className="mt-10 text-sm text-[var(--muted)]">
-            코드에서 수정하려면 <K>app/manual/page.tsx</K> (캡처 이미지는 <K>public/manual/</K>)
-          </p>
         </Section>
       </main>
 
