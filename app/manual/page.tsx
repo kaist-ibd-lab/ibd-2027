@@ -8,8 +8,14 @@ import { Footer } from "../components/Footer";
  * 캡처 이미지는 public/manual/ 에 있습니다.
  */
 
+const TITLE = "IBD Lab 웹사이트 관리자 매뉴얼";
+const DESCRIPTION = "🚨🚨웹사이트 관리자 필독!🚨🚨";
+
 export const metadata = {
-  title: "관리자 매뉴얼 | IBD Lab",
+  title: TITLE,
+  description: DESCRIPTION,
+  openGraph: { title: TITLE, description: DESCRIPTION, type: "article" },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
   robots: { index: false, follow: false },
 };
 
