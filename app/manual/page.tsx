@@ -279,11 +279,10 @@ export default function ManualPage() {
           <FieldTable
             rows={[
               [<>Title <span className="text-[#e5484d]">*</span></>, "제목. 메인 썸네일 위에 표시"],
-              ["Slug", <>팝업 주소용 이름. <b>Generate</b>로 제목에서 자동 생성. 비어 있으면 팝업이 열리지 않아요</>],
-              ["Date", "날짜. 새 소식을 만들면 오늘 날짜가 미리 채워져요. 지난 행사면 행사 날짜로 바꿔요. 메인·목록 정렬 기준"],
-              ["Location", "장소. 팝업에 표시"],
-              ["Thumbnail", "썸네일 사진. 없으면 기본 그래픽으로 표시"],
-              ["Body", "본문. 팝업에 표시. 글, 굵게, 링크, 이미지 가능"],
+              [<>Slug <span className="text-[#e5484d]">*</span></>, <>팝업 주소용 이름. <b>Generate</b>로 제목에서 자동 생성. 비어 있으면 팝업이 열리지 않아요</>],
+              [<>Date <span className="text-[#e5484d]">*</span></>, "날짜. 새 소식을 만들면 오늘 날짜가 미리 채워져요. 지난 행사면 행사 날짜로 바꿔요. 메인·목록 정렬 기준"],
+              [<>Thumbnail <span className="text-[#e5484d]">*</span></>, "썸네일 사진. 메인·News 목록에 표시"],
+              [<>Body <span className="text-[#e5484d]">*</span></>, "본문. 팝업에 표시. 글, 굵게, 링크, 이미지 가능"],
             ]}
           />
           <Pair>
@@ -312,11 +311,11 @@ export default function ManualPage() {
           <FieldTable
             rows={[
               [<>Title <span className="text-[#e5484d]">*</span></>, "프로젝트 이름"],
-              ["Status", "Ongoing은 메인에 항상 표시. 끝나면 Finished로 바꿔요"],
+              [<>Status <span className="text-[#e5484d]">*</span></>, "Ongoing은 메인에 항상 표시. 끝나면 Finished로 바꿔요"],
               ["Start / End", "기간. 끝난 프로젝트는 End의 연도가 표시돼요"],
               ["Granted by", "지원 기관"],
               ["Keywords", "키워드. 입력 후 Enter로 하나씩 추가"],
-              ["Thumbnail", "썸네일. 없으면 YouTube 영상 썸네일"],
+              [<>Thumbnail <span className="text-[#e5484d]">*</span></>, "썸네일. Projects 페이지·메인에 표시"],
               ["Video", "YouTube 주소 (선택)"],
               ["Featured", "Finished 프로젝트를 메인에 보여줄지"],
             ]}
@@ -339,9 +338,9 @@ export default function ManualPage() {
           <FieldTable
             rows={[
               [<>Name (EN) <span className="text-[#e5484d]">*</span> / (KO)</>, "영문 이름, 한글 이름"],
-              ["Photo", "프로필 사진 (세로 3:4로 잘려요)"],
-              ["Roles", "소속 그룹. 졸업 후 재입학하면 예: PhD Student + MS Alumni"],
-              ["Background (학위)", "학위·출신 학교"],
+              [<>Photo <span className="text-[#e5484d]">*</span></>, "프로필 사진 (세로 3:4로 잘려요)"],
+              [<>Roles <span className="text-[#e5484d]">*</span></>, "소속 그룹. 졸업 후 재입학하면 예: PhD Student + MS Alumni"],
+              [<>Background (학위) <span className="text-[#e5484d]">*</span></>, "학위·출신 학교"],
               ["Research interests", "관심 분야 태그. Enter로 추가"],
               ["Current position", "졸업생만. 학위 대신 현재 소속을 보여줘요"],
               ["E-mail", "메일 주소"],
@@ -374,9 +373,9 @@ export default function ManualPage() {
           <FieldTable
             rows={[
               [<>Category <span className="text-[#e5484d]">*</span></>, "4개 중 하나. 바꾸면 해당 카테고리 목록으로 옮겨가요"],
-              ["Citation", <><b>사이트에 표시되는 인용문.</b> 저자, 연도, 제목, 학술지, 권호, 지수까지 한 문장으로</>],
+              [<>Citation <span className="text-[#e5484d]">*</span></>, <><b>사이트에 표시되는 인용문.</b> 저자, 연도, 제목, 학술지, 권호, 지수까지 한 문장으로</>],
               ["Link / DOI", "인용문 끝 버튼. doi.org 주소면 “DOI ↗”, 아니면 “Link ↗”"],
-              ["Year", "Studio 목록 표시·정렬용. 사이트에는 Citation만 나와요", true],
+              [<>Year <span className="text-[#e5484d]">*</span></>, "발행 연도. Studio 목록 표시·정렬용 (사이트에는 안 보여요)"],
             ]}
           />
         </Section>

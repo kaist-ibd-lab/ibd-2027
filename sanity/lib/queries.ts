@@ -24,7 +24,7 @@ export const siteSettingsQuery = groq`*[_type == "siteSettings"][0] {
 }`;
 
 export const postBySlugQuery = groq`*[_type == "post" && slug.current == $slug][0] {
-  _id, title, date, location, thumbnail, body, "slug": slug.current
+  _id, title, date, thumbnail, body, "slug": slug.current
 }`;
 
 export const allPostsQuery = groq`*[_type == "post"] | order(date desc) {

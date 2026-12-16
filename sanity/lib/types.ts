@@ -5,7 +5,6 @@ export type Post = {
   _id: string;
   title: string;
   date?: string;
-  location?: string;
   thumbnail?: SanityImageSource;
   body?: PortableTextBlock[];
   slug?: string;

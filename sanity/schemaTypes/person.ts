@@ -10,7 +10,7 @@ export const person = defineType({
   fields: [
     defineField({ name: "name", title: "Name (EN)", type: "string", validation: (r) => r.required() }),
     defineField({ name: "nameKo", title: "Name (KO)", type: "string" }),
-    defineField({ name: "photo", title: "Photo", type: "image", description: imageDescription, options: imageOptions, validation: imageSizeRule }),
+    defineField({ name: "photo", title: "Photo", type: "image", description: imageDescription, options: imageOptions, validation: (r) => imageSizeRule(r).required() }),
     defineField({
       name: "roles",
       title: "Roles",
@@ -18,8 +18,9 @@ export const person = defineType({
       type: "array",
       of: [defineArrayMember({ type: "string" })],
       options: { list: PERSON_ROLES },
+      validation: (r) => r.required().min(1),
     }),
-    defineField({ name: "background", title: "Background (학위)", type: "string" }),
+    defineField({ name: "background", title: "Background (학위)", type: "string", validation: (r) => r.required() }),
     defineField({
       name: "interests",
       title: "Research interests",

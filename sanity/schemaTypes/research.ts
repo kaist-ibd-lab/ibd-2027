@@ -13,6 +13,7 @@ export const research = defineType({
       type: "string",
       options: { list: ["Ongoing", "Finished"], layout: "radio" },
       initialValue: "Ongoing",
+      validation: (r) => r.required(),
     }),
     defineField({ name: "startDate", title: "Start", type: "date" }),
     defineField({ name: "endDate", title: "End", type: "date" }),
@@ -24,7 +25,7 @@ export const research = defineType({
       of: [defineArrayMember({ type: "string" })],
       options: { layout: "tags" },
     }),
-    defineField({ name: "thumbnail", title: "Thumbnail", type: "image", description: imageDescription, options: imageOptions, validation: imageSizeRule }),
+    defineField({ name: "thumbnail", title: "Thumbnail", type: "image", description: imageDescription, options: imageOptions, validation: (r) => imageSizeRule(r).required() }),
     defineField({
       name: "videoUrl",
       title: "Video (YouTube URL)",

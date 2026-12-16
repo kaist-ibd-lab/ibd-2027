@@ -57,9 +57,7 @@ export function PostArticle({ post }: { post: Post }) {
   return (
     <article className="mx-auto max-w-3xl">
       <p className="font-mono text-xs text-[var(--muted)]">
-        {[formatDate(post.date), post.location]
-          .filter(Boolean)
-          .join(" · ")}
+        {formatDate(post.date)}
       </p>
       <h1 className="mt-4 text-3xl font-medium leading-tight tracking-tight md:text-5xl">
         {post.title}

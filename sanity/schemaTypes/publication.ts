@@ -20,10 +20,11 @@ export const publication = defineType({
       options: { list: PUBLICATION_CATEGORIES },
       validation: (r) => r.required(),
     }),
-    defineField({ name: "year", title: "Year", description: "Studio 목록 표시·정렬용 (사이트에는 안 보여요)", type: "number" }),
+    defineField({ name: "year", title: "Year", description: "Studio 목록 표시·정렬용 (사이트에는 안 보여요)", type: "number", validation: (r) => r.required().integer().min(1990).max(2100) }),
     defineField({
       name: "citationRich",
       title: "Citation",
+      validation: (r) => r.required(),
       description: "사이트에 표시되는 인용문. 학술지명은 이탤릭(Ctrl/Cmd+I). 여기 건 링크는 본문이 아니라 끝의 Link ↗ 버튼으로 표시",
       type: "array",
       of: [
