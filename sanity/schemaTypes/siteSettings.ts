@@ -11,7 +11,7 @@ const linkItem = defineArrayMember({
 
 export const siteSettings = defineType({
   name: "siteSettings",
-  title: "IBD 연구실 소개",
+  title: "Site Settings",
   type: "document",
   fields: [
     // 메인 두 번째 섹션
@@ -55,5 +55,5 @@ export const siteSettings = defineType({
     defineField({ name: "publicationsIntro", title: "Publications 페이지 상단 문구", type: "string" }),
     defineField({ name: "contactIntro", title: "Contact 페이지 상단 문구", type: "string" }),
   ],
-  preview: { prepare: () => ({ title: "IBD 연구실 소개" }) },
+  preview: { prepare: () => ({ title: "Site Settings" }) },
 });

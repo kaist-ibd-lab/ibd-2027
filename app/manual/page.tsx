@@ -69,8 +69,6 @@ function Pair({ children }: { children: ReactNode }) {
 }
 
 function FieldTable({ rows, head = ["항목", "설명"] }: { rows: [ReactNode, ReactNode, boolean?][]; head?: [string, string] }) {
-  // 항목 이름에 * 표시(JSX)가 있으면 표 아래에 범례를 붙여요
-  const hasRequired = rows.some(([k]) => typeof k !== "string");
   return (
     <div className="my-6">
       <table className="w-full border-collapse text-sm">
@@ -89,11 +87,6 @@ function FieldTable({ rows, head = ["항목", "설명"] }: { rows: [ReactNode, R
         ))}
       </tbody>
       </table>
-      {hasRequired && (
-        <p className="mt-2 text-xs text-[var(--muted)]">
-          <span className="text-[#e5484d]">*</span> 필수 입력
-        </p>
-      )}
     </div>
   );
 }
@@ -136,7 +129,7 @@ function Section({ id, no, title, children }: { id: string; no: string; title: s
 const TOC = [
   ["start", "시작하기"],
   ["basics", "공통 사용법"],
-  ["settings", "IBD 연구실 소개"],
+  ["settings", "Site Settings"],
   ["events", "Latest News"],
   ["project", "Project"],
   ["people", "People"],
@@ -204,7 +197,7 @@ export default function ManualPage() {
           <FieldTable
             head={["메뉴", "사이트의 어디에 나오나"]}
             rows={[
-              ["IBD 연구실 소개", "연구실 소개, 교수님 소개, 연락처, 주소, 연구 분야, 각 페이지 상단 문구"],
+              ["Site Settings", "연구실 및 교수님 소개, 연락처, 주소, 연구 분야, 각 페이지 상단 문구"],
               ["Latest News", "메인 Latest News, News 페이지와 팝업"],
               ["Project", "메인 Research Projects, Projects 페이지"],
               ["People", "People 페이지 (그룹별 순서)"],
@@ -254,7 +247,7 @@ export default function ManualPage() {
         </Section>
 
         {/* 03 */}
-        <Section id="settings" no="03" title="IBD 연구실 소개">
+        <Section id="settings" no="03" title="Site Settings">
           <P>사이트 전체에 한 번씩 쓰이는 문구를 모아둔 곳이에요.</P>
           <FieldTable
             head={["항목", "사이트에서"]}
@@ -266,7 +259,7 @@ export default function ManualPage() {
               ["Inquiries 설명", "Contact 페이지 메일 주소 아래 안내 문구"],
               ["Address", "Contact 페이지 Location, 푸터 주소"],
               ["Social links", "푸터 오른쪽 링크 목록. 위아래로 끌어 순서 변경"],
-              ["○○ 페이지 상단 문구", "People, Projects, Publications, Contact 각 페이지 맨 위 큰 문장"],
+              ["페이지 상단 문구", "People, Projects, Publications, Contact 각 페이지 맨 위 큰 문장"],
             ]}
           />
           <Shot
@@ -340,7 +333,7 @@ export default function ManualPage() {
           </Pair>
           <Pair>
             <Shot src="14.jpg" marks={[{ l: 40.6, t: 40.8, w: 24, h: 30.8 }]} caption="Roles는 여러 개 선택 가능. 체크한 그룹마다 사이트에 나와요." />
-            <Shot src="15.jpg" caption={<>Website / CV를 넣으면 이름 옆에 <ArrowUpRight className="mr-1" />가 붙고 클릭하면 이동해요.</>} />
+            <Shot src="15.jpg" caption={<>CV를 넣으면 이름 옆에 <ArrowUpRight className="mr-1" />가 붙고 클릭하면 이동해요.</>} />
           </Pair>
           <FieldTable
             rows={[
@@ -351,7 +344,7 @@ export default function ManualPage() {
               ["Research interests", "관심 분야 태그. Enter로 추가"],
               ["Current position", "졸업생만. 학위 대신 현재 소속을 보여줘요"],
               ["E-mail", "메일 주소"],
-              ["Website / CV", <>개인 웹사이트·CV 주소. 교수님은 “Website <ArrowUpRight className="mr-1" />”로 표시</>],
+              ["CV", <>CV 주소. 교수님은 “Website <ArrowUpRight className="mr-1" />”로 표시</>],
             ]}
           />
           <Note>

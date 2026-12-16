@@ -9,7 +9,16 @@ const ACCEPT = "image/jpeg,image/png,image/webp";
 /** 모든 이미지 필드에 공통으로 붙이는 설정 */
 export const imageOptions = { hotspot: true, accept: ACCEPT };
 
-export const imageDescription = `JPG·PNG·WebP, ${MAX_IMAGE_MB}MB 이하 (가로 2000px 정도면 충분해요)`;
+/** 이미지 칸 아래 안내 (용량 줄이기 페이지 링크 포함, 새 탭) */
+export const imageDescription = (
+  <>
+    JPG·PNG·WebP, {MAX_IMAGE_MB}MB 이하. 사진이 크면{" "}
+    <a href="/compress" target="_blank" rel="noreferrer">
+      이미지 용량 줄이기 ↗
+    </a>
+    에서 줄여서 올려 주세요.
+  </>
+);
 
 export const imageSizeRule = (rule: ImageRule) =>
   rule.custom(async (value: ImageValue | undefined, context) => {
