@@ -10,25 +10,28 @@ export async function Footer({ className = "mt-40" }: { className?: string }) {
     <footer className="snap-end">
       <div className={`text-xs font-semibold p-6 md:text-sm ${className}`}>
         <div className="grid md:grid-cols-3 md:gap-x-12">
-          <div className="md:col-span-1">
-            <p>Information Based Design Lab, GSCT Kaist</p>
-            <p>{address}</p>
-            <p>Copyright 2026 ibd Lab. All rights reserved.</p>
-          </div>
+          {/* 모바일: | 로 구분해 한 줄로 이어서, PC: 줄마다 */}
+          <p className="md:col-span-1">
+            <span className="md:block">Information Based Design Lab, GSCT Kaist</span>
+            <span className="md:hidden"> | </span>
+            <span className="md:block">{address}</span>
+            <span className="md:hidden"> | </span>
+            <span className="md:block">Copyright 2026 ibd Lab. All rights reserved.</span>
+          </p>
 
-          <div>
-            <p>Contact</p>
-            <address className="not-italic">
-              <a
-                href={`mailto:${s.contactEmail}`}
-                className="block text-[var(--foreground)] transition-colors hover"
-              >
-                If you are interested in our lab, please do not hesitate to
-                contact us.
-              </a>
-              <p>{s.contactEmail}</p>
-            </address>
-          </div>
+          {/* 모바일: | 로 구분해 한 줄로 이어서, PC: 줄마다 */}
+          <address className="not-italic">
+            <span className="md:block">Contact</span>
+            <span className="md:hidden"> | </span>
+            <a
+              href={`mailto:${s.contactEmail}`}
+              className="text-[var(--foreground)] transition-colors hover md:block"
+            >
+              If you are interested in our lab, please do not hesitate to contact us.
+            </a>
+            <span className="md:hidden"> | </span>
+            <span className="md:block">{s.contactEmail}</span>
+          </address>
 
           <div className="flex flex-wrap gap-x-4 md:flex-col md:gap-x-0">
             {s.socialLinks.map((l) => (
