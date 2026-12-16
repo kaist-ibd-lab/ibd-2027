@@ -37,7 +37,7 @@ export default async function OpengraphImage() {
           }}
         >
             <img src={ibd} width={240} height={130} alt="" />
-            <img src={kaist} width={420} height={120} alt="" style={{ marginTop: 16 }} />
+            <img src={kaist} width={490} height={140} alt="" style={{ marginTop: 34 }} />
         </div>
       </div>
     ),
