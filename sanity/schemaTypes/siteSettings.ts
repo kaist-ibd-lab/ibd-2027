@@ -15,13 +15,13 @@ export const siteSettings = defineType({
   type: "document",
   fields: [
     // 메인 두 번째 섹션
+    defineField({ name: "researchIntro", title: "연구실 소개", type: "text", rows: 8 }),
     defineField({
       name: "researchAreas",
-      title: "Research areas (메인 노출 순서)",
+      title: "Research areas",
       type: "array",
       of: [defineArrayMember({ type: "string" })],
     }),
-    defineField({ name: "researchIntro", title: "연구실 소개", type: "text", rows: 8 }),
 
     defineField({
       name: "professorBio",
@@ -53,7 +53,6 @@ export const siteSettings = defineType({
     defineField({ name: "peopleIntro", title: "People 페이지 상단 문구", type: "string" }),
     defineField({ name: "projectsIntro", title: "Projects 페이지 상단 문구", type: "string" }),
     defineField({ name: "publicationsIntro", title: "Publications 페이지 상단 문구", type: "string" }),
-    defineField({ name: "newsIntro", title: "News 페이지 상단 문구", type: "string" }),
     defineField({ name: "contactIntro", title: "Contact 페이지 상단 문구", type: "string" }),
   ],
   preview: { prepare: () => ({ title: "Site Settings" }) },

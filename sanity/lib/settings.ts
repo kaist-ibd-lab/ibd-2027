@@ -9,7 +9,7 @@ export const DEFAULT_SETTINGS = {
   peopleIntro: "A multidisciplinary team of designers, researchers, and technologists.",
   projectsIntro: "Funded research projects with government, industry, and academic partners.",
   publicationsIntro: "Journal articles and conference papers from the IBD Lab.",
-  newsIntro: "Latest News",
+  newsIntro: "Latest News", // 고정 문구 (Studio에서 수정 불가)
   contactIntro: "We are open to collaborations, research partnerships, and inquiries.",
   contactEmail: "jihyunlee@kaist.ac.kr",
   contactNote: "For project inquiries, collaboration proposals, or general questions about our lab.",

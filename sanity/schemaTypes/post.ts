@@ -13,7 +13,6 @@ export const post = defineType({
       name: "date",
       title: "Date",
       type: "date",
-      description: "오늘 날짜가 자동으로 채워져요. 지난 행사면 행사 날짜로 바꿔 주세요",
       initialValue: () => new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" }),
       validation: (r) => r.required(),
     }),

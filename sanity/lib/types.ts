@@ -52,7 +52,6 @@ export type SiteSettings = {
   peopleIntro?: string;
   projectsIntro?: string;
   publicationsIntro?: string;
-  newsIntro?: string;
   contactIntro?: string;
   contactNote?: string;
   address?: string;
