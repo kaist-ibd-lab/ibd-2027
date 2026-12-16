@@ -59,8 +59,11 @@ function Pair({ children }: { children: ReactNode }) {
 }
 
 function FieldTable({ rows, head = ["항목", "설명"] }: { rows: [ReactNode, ReactNode, boolean?][]; head?: [string, string] }) {
+  // 항목 이름에 * 표시(JSX)가 있으면 표 아래에 범례를 붙여요
+  const hasRequired = rows.some(([k]) => typeof k !== "string");
   return (
-    <table className="my-6 w-full border-collapse text-sm">
+    <div className="my-6">
+      <table className="w-full border-collapse text-sm">
       <thead>
         <tr className="border-b border-[var(--foreground)]/30 text-left">
           <th className="w-[38%] py-2 pr-4 font-semibold">{head[0]}</th>
@@ -75,7 +78,13 @@ function FieldTable({ rows, head = ["항목", "설명"] }: { rows: [ReactNode, R
           </tr>
         ))}
       </tbody>
-    </table>
+      </table>
+      {hasRequired && (
+        <p className="mt-2 text-xs text-[var(--muted)]">
+          <span className="text-[#e5484d]">*</span> 필수 입력
+        </p>
+      )}
+    </div>
   );
 }
 
@@ -262,14 +271,14 @@ export default function ManualPage() {
 
         {/* 04 */}
         <Section id="events" no="04" title="Latest News">
-          <P>연구실 소식이에요. 메인 <b>Latest News</b>에는 <b>날짜가 가장 최근인 3개</b>가 자동으로 나와요.</P>
+          <P>메인 <b>Latest News</b>에 <b>가장 최근 소식 3개</b>가 자동으로 나와요.</P>
           <Pair>
             <Shot src="04.jpg" marks={[{ l: 57.9, t: 8.3, w: 3, h: 4.6 }]} caption="목록은 날짜 최신순. ＋ 버튼으로 새 소식 작성." />
             <Shot src="05.jpg" marks={[{ l: 85.9, t: 65.8, w: 7.8, h: 5.4 }]} caption={<>새 소식은 제목 입력 후 Slug의 <b>Generate</b>를 꼭 눌러요.</>} />
           </Pair>
           <FieldTable
             rows={[
-              ["Title", "제목. 메인 썸네일 위에 표시 (필수)"],
+              [<>Title <span className="text-[#e5484d]">*</span></>, "제목. 메인 썸네일 위에 표시"],
               ["Slug", <>팝업 주소용 이름. <b>Generate</b>로 제목에서 자동 생성. 비어 있으면 팝업이 열리지 않아요</>],
               ["Date", "날짜. 새 소식을 만들면 오늘 날짜가 미리 채워져요. 지난 행사면 행사 날짜로 바꿔요. 메인·목록 정렬 기준"],
               ["Location", "장소. 팝업에 표시"],
@@ -302,6 +311,7 @@ export default function ManualPage() {
           />
           <FieldTable
             rows={[
+              [<>Title <span className="text-[#e5484d]">*</span></>, "프로젝트 이름"],
               ["Status", "Ongoing은 메인에 항상 표시. 끝나면 Finished로 바꿔요"],
               ["Start / End", "기간. 끝난 프로젝트는 End의 연도가 표시돼요"],
               ["Granted by", "지원 기관"],
@@ -328,7 +338,7 @@ export default function ManualPage() {
           </Pair>
           <FieldTable
             rows={[
-              ["Name (EN) / (KO)", "영문 이름(필수), 한글 이름"],
+              [<>Name (EN) <span className="text-[#e5484d]">*</span> / (KO)</>, "영문 이름, 한글 이름"],
               ["Photo", "프로필 사진 (세로 3:4로 잘려요)"],
               ["Roles", "소속 그룹. 졸업 후 재입학하면 예: PhD Student + MS Alumni"],
               ["Background (학위)", "학위·출신 학교"],
@@ -363,7 +373,7 @@ export default function ManualPage() {
           />
           <FieldTable
             rows={[
-              ["Category", "4개 중 하나. 바꾸면 해당 카테고리 목록으로 옮겨가요"],
+              [<>Category <span className="text-[#e5484d]">*</span></>, "4개 중 하나. 바꾸면 해당 카테고리 목록으로 옮겨가요"],
               ["Citation", <><b>사이트에 표시되는 인용문.</b> 저자, 연도, 제목, 학술지, 권호, 지수까지 한 문장으로</>],
               ["Link / DOI", "인용문 끝 버튼. doi.org 주소면 “DOI ↗”, 아니면 “Link ↗”"],
               ["Year", "Studio 목록 표시·정렬용. 사이트에는 Citation만 나와요", true],
