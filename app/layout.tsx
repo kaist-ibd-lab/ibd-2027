@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 // 링크 미리보기 이미지 (app/og/site/route.tsx). 메신저 캐시를 피하려면 v 숫자를 올려요
-const OG_IMAGE = { url: "/og/site?v=2", width: 1200, height: 630, alt: "IBD Lab, KAIST" };
+const OG_IMAGE = { url: "/og/site?v=3", width: 1200, height: 630, alt: "IBD Lab, KAIST" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://ibd-lab-2027.vercel.app"),
