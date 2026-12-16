@@ -136,7 +136,7 @@ function Section({ id, no, title, children }: { id: string; no: string; title: s
 const TOC = [
   ["start", "시작하기"],
   ["basics", "공통 사용법"],
-  ["settings", "Site Settings"],
+  ["settings", "IBD 연구실 소개"],
   ["events", "Latest News"],
   ["project", "Project"],
   ["people", "People"],
@@ -204,7 +204,7 @@ export default function ManualPage() {
           <FieldTable
             head={["메뉴", "사이트의 어디에 나오나"]}
             rows={[
-              ["Site Settings", "교수님 소개, 연락처, 주소, 연구 분야, 각 페이지 상단 문구"],
+              ["IBD 연구실 소개", "연구실 소개, 교수님 소개, 연락처, 주소, 연구 분야, 각 페이지 상단 문구"],
               ["Latest News", "메인 Latest News, News 페이지와 팝업"],
               ["Project", "메인 Research Projects, Projects 페이지"],
               ["People", "People 페이지 (그룹별 순서)"],
@@ -235,9 +235,6 @@ export default function ManualPage() {
             <li>이미지 칸에 파일을 끌어다 놓거나 <Btn>Upload</Btn>를 눌러요.</li>
             <li><b>JPG·PNG·WebP, 10MB 이하</b>만 올릴 수 있어요. 넘으면 빨간 경고가 뜨고 Publish가 막혀요.</li>
             <li>사진이 크면 <a href="/compress" className="underline underline-offset-4">이미지 용량 줄이기 <ArrowUpRight className="mr-1" /></a>에서 줄인 이미지를 올려 주세요. 가로 2000px, WebP로 바꿔 주세요.</li>
-            <li>
-              이미지 오른쪽 위 자르기 아이콘으로 <b>Crop</b>(잘라낼 영역)과 <b>Hotspot</b>(꼭 보여야 할 부분)을 정할 수 있어요. 사이트 썸네일이 정사각형·16:9 등으로 잘릴 때 이 기준을 써요.
-            </li>
           </List>
 
           <H3>새 항목 만들기</H3>
@@ -257,7 +254,7 @@ export default function ManualPage() {
         </Section>
 
         {/* 03 */}
-        <Section id="settings" no="03" title="Site Settings">
+        <Section id="settings" no="03" title="IBD 연구실 소개">
           <P>사이트 전체에 한 번씩 쓰이는 문구를 모아둔 곳이에요.</P>
           <FieldTable
             head={["항목", "사이트에서"]}
@@ -265,8 +262,8 @@ export default function ManualPage() {
               ["연구실 소개", "메인 Research areas 옆 문단"],
               ["Research areas", "메인 두 번째 섹션의 연구 분야 목록. 위아래로 끌어 순서 변경"],
               ["Professor bio", "People 페이지 교수님 프로필 옆 소개글"],
-              ["Contact email", "Contact 페이지 Inquiries 메일 주소, 푸터 연락처"],
-              ["Contact note", "Contact 페이지 메일 주소 아래 안내 문구"],
+              ["Contact e-mail", "Contact 페이지 Inquiries 메일 주소, 푸터 연락처"],
+              ["Inquiries 설명", "Contact 페이지 메일 주소 아래 안내 문구"],
               ["Address", "Contact 페이지 Location, 푸터 주소"],
               ["Social links", "푸터 오른쪽 링크 목록. 위아래로 끌어 순서 변경"],
               ["○○ 페이지 상단 문구", "People, Projects, Publications, Contact 각 페이지 맨 위 큰 문장"],
@@ -275,9 +272,8 @@ export default function ManualPage() {
           <Shot
             src="03.jpg"
             marks={[{ l: 35.6, t: 59.5, w: 56, h: 34 }]}
-            caption="페이지 상단 문구는 Site Settings 맨 아래에 있어요. 한 줄로만 입력할 수 있어요."
           />
-          <Note>칸을 비워 두면 사이트는 미리 정해둔 기본 문구를 보여줘요. 글자를 지워도 빈칸으로 나오지 않아요.</Note>
+          <Note>페이지 상단 문구 칸을 비워 두면 사이트는 미리 정해둔 기본 문구를 보여줘요. 글자를 지워도 빈칸으로 나오지 않아요.</Note>
         </Section>
 
         {/* 04 */}
@@ -384,9 +380,9 @@ export default function ManualPage() {
           <FieldTable
             rows={[
               [<>Category <span className="text-[#e5484d]">*</span></>, "4개 중 하나. 바꾸면 해당 카테고리 목록으로 옮겨가요"],
+              [<>Year <span className="text-[#e5484d]">*</span></>, "발행 연도. Studio 목록 표시·정렬용 (사이트에는 안 보여요)"],
               [<>Citation <span className="text-[#e5484d]">*</span></>, <><b>사이트에 표시되는 인용문.</b> 저자, 연도, 제목, 학술지, 권호, 지수까지 한 문장으로</>],
               ["Link / DOI", <>인용문 끝 버튼. doi.org 주소면 “DOI <ArrowUpRight className="mr-1" />”, 아니면 “Link <ArrowUpRight className="mr-1" />”</>],
-              [<>Year <span className="text-[#e5484d]">*</span></>, "발행 연도. Studio 목록 표시·정렬용 (사이트에는 안 보여요)"],
             ]}
           />
         </Section>

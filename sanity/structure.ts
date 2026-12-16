@@ -18,7 +18,7 @@ export const structure: StructureResolver = (S, context) =>
     .title("Content")
     .items([
       S.listItem()
-        .title("Site Settings")
+        .title("IBD 연구실 소개")
         .id("siteSettings")
         .child(S.document().schemaType("siteSettings").documentId("siteSettings")),
       S.divider(),
