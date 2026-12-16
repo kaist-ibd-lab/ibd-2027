@@ -12,8 +12,8 @@ async function loadFont(text: string) {
   return fetch(url).then((r) => r.arrayBuffer());
 }
 
-/** 회색 배경 왼쪽 위에 제목 (줄은 lines로 직접 나눠서 단어 중간에서 끊기지 않게) */
-export async function ogTitleImage(lines: string[]) {
+/** 회색(dark면 검정) 배경 왼쪽 위에 제목 (줄은 lines로 직접 나눠서 단어 중간에서 끊기지 않게) */
+export async function ogTitleImage(lines: string[], { dark = false }: { dark?: boolean } = {}) {
   return new ImageResponse(
     (
       <div
@@ -23,8 +23,8 @@ export async function ogTitleImage(lines: string[]) {
           display: "flex",
           flexDirection: "column",
           padding: 80,
-          background: "#e6e6e6",
-          color: "#1a1a1a",
+          background: dark ? "#1a1a1a" : "#e6e6e6",
+          color: dark ? "#ffffff" : "#1a1a1a",
           fontFamily: "Noto Sans KR",
           fontSize: 76,
           lineHeight: 1.2,

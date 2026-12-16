@@ -4,5 +4,5 @@ import { ogTitleImage } from "../../components/ogTitleImage";
 export const dynamic = "force-static";
 
 export function GET() {
-  return ogTitleImage(["IBD Lab 웹사이트", "관리자 페이지"]);
+  return ogTitleImage(["IBD Lab 웹사이트", "관리자 페이지"], { dark: true });
 }
