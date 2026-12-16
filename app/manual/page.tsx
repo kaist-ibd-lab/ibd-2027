@@ -262,12 +262,12 @@ export default function ManualPage() {
           <FieldTable
             head={["항목", "사이트에서"]}
             rows={[
+              ["Research areas", "메인 두 번째 섹션의 연구 분야 목록. 위아래로 끌어 순서 변경"],
+              ["연구실 소개", "메인 Research areas 옆 문단"],
               ["Professor bio", "People 페이지 교수님 프로필 옆 소개글"],
               ["Contact email", "Contact 페이지 Inquiries 메일 주소, 푸터 연락처"],
               ["Contact note", "Contact 페이지 메일 주소 아래 안내 문구"],
               ["Address", "Contact 페이지 Location, 푸터 주소"],
-              ["Research areas", "메인 두 번째 섹션의 연구 분야 목록. 위아래로 끌어 순서 변경"],
-              ["Research 소개글", "메인 Research areas 옆 문단"],
               ["Social links", "푸터 오른쪽 링크 목록. 위아래로 끌어 순서 변경"],
               ["○○ 페이지 상단 문구", "People, Projects, Publications, News, Contact 각 페이지 맨 위 큰 문장"],
             ]}

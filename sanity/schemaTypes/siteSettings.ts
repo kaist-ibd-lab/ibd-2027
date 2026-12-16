@@ -14,6 +14,15 @@ export const siteSettings = defineType({
   title: "Site Settings",
   type: "document",
   fields: [
+    // 메인 두 번째 섹션
+    defineField({
+      name: "researchAreas",
+      title: "Research areas (메인 노출 순서)",
+      type: "array",
+      of: [defineArrayMember({ type: "string" })],
+    }),
+    defineField({ name: "researchIntro", title: "연구실 소개", type: "text", rows: 8 }),
+
     defineField({
       name: "professorBio",
       title: "Professor bio",
@@ -38,20 +47,6 @@ export const siteSettings = defineType({
       rows: 2,
     }),
 
-    // 메인 / 기타
-    defineField({
-      name: "researchAreas",
-      title: "Research areas (메인 노출 순서)",
-      type: "array",
-      of: [defineArrayMember({ type: "string" })],
-    }),
-    defineField({
-      name: "researchIntro",
-      title: "Research 소개글",
-      description: "메인 Research areas 옆 문단",
-      type: "text",
-      rows: 8,
-    }),
     defineField({ name: "socialLinks", title: "Social links", type: "array", of: [linkItem] }),
 
     // 페이지 상단 소개 문구 (한 줄, 비워 두면 기본 문구가 보여요)
