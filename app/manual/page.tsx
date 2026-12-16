@@ -279,10 +279,10 @@ export default function ManualPage() {
           <FieldTable
             rows={[
               [<>Title <span className="text-[#e5484d]">*</span></>, "제목. 메인 썸네일 위에 표시"],
-              [<>Slug <span className="text-[#e5484d]">*</span></>, <>팝업 주소용 이름. <Btn>Generate</Btn>로 제목에서 자동 생성. 비어 있으면 팝업이 열리지 않아요</>],
+              [<>Slug <span className="text-[#e5484d]">*</span></>, <>팝업 주소용 이름. <Btn>Generate</Btn>로 제목에서 자동 생성. 비어 있으면 페이지가 열리지 않아요</>],
               [<>Date <span className="text-[#e5484d]">*</span></>, "날짜. 새 소식을 만들면 오늘 날짜가 미리 채워져요. 지난 행사면 행사 날짜로 바꿔요. 메인·목록 정렬 기준"],
               [<>Thumbnail <span className="text-[#e5484d]">*</span></>, "썸네일 사진. 메인·News 목록에 표시"],
-              [<>Body <span className="text-[#e5484d]">*</span></>, "본문. 팝업에 표시. 글, 굵게, 링크, 이미지 가능"],
+              [<>Body <span className="text-[#e5484d]">*</span></>, "본문"],
             ]}
           />
           <Pair>
@@ -314,7 +314,7 @@ export default function ManualPage() {
               [<>Status <span className="text-[#e5484d]">*</span></>, "Ongoing은 메인에 항상 표시. 끝나면 Finished로 바꿔요"],
               ["Start / End", "기간. 끝난 프로젝트는 End의 연도가 표시돼요"],
               ["Granted by", "지원 기관"],
-              ["Keywords", "키워드. 입력 후 Enter로 하나씩 추가"],
+              ["Keywords", "키워드"],
               [<>Thumbnail <span className="text-[#e5484d]">*</span></>, "썸네일. Projects 페이지·메인에 표시"],
               ["Video", "YouTube 주소 (선택)"],
               ["Featured", "Finished 프로젝트를 메인에 보여줄지"],
@@ -325,11 +325,11 @@ export default function ManualPage() {
         {/* 06 */}
         <Section id="people" no="06" title="People">
           <P>
-            People 메뉴는 사이트의 그룹과 똑같이 나뉘어 있어요. 그룹을 열고 <b>왼쪽 점 6개(⠿)를 잡고 위아래로 끌어 순서 변경</b>해요. 순서는 바로 저장되고 Publish는 필요 없어요.
+            People 메뉴는 사이트의 그룹과 똑같이 나뉘어 있어요. <b>위아래로 끌어 순서 변경</b>해요. 순서는 바로 저장되고 Publish는 필요 없어요.
           </P>
           <Pair>
             <Shot src="11.jpg" caption="Professor · Post-Doc · PhD/MS Students · PhD/MS Alumni. 맨 아래 All people은 전체 보기." />
-            <Shot src="12.jpg" marks={[{ l: 65.1, t: 15.8, w: 2.8, h: 36.5 }]} caption="점 6개를 잡고 위아래로 끌어 순서 변경" />
+            <Shot src="12.jpg" marks={[{ l: 65.1, t: 15.8, w: 2.8, h: 36.5 }]} caption="위아래로 끌어 순서 변경" />
           </Pair>
           <Pair>
             <Shot src="14.jpg" marks={[{ l: 40.6, t: 40.8, w: 24, h: 30.8 }]} caption="Roles는 여러 개 선택 가능. 체크한 그룹마다 사이트에 나와요." />
@@ -355,7 +355,7 @@ export default function ManualPage() {
         {/* 07 */}
         <Section id="publications" no="07" title="Publications">
           <P>
-            카테고리 4개로 나뉘어 있어요. 기본은 최신순이고, 점 6개를 잡고 위아래로 끌어 순서 변경할 수 있어요.
+            카테고리 4개로 나뉘어 있어요. 기본은 최신순이고, 위아래로 끌어 순서 변경할 수 있어요.
           </P>
           <Shot
             src="16.jpg"
@@ -363,7 +363,7 @@ export default function ManualPage() {
               { l: 33.1, t: 13.8, w: 30.4, h: 20.8, n: 1 },
               { l: 65.1, t: 16, w: 2.8, h: 82, n: 2 },
             ]}
-            caption="① 카테고리를 고르고 ② 점 6개를 잡고 위아래로 끌어 순서 변경. 메인에는 Refereed Journals 맨 위 5편이 나와요."
+            caption="① 카테고리를 고르고 ② 위아래로 끌어 순서 변경. 메인에는 Refereed Journals 맨 위 5편이 나와요."
           />
           <Shot
             src="18.jpg"
