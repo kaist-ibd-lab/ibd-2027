@@ -211,6 +211,16 @@ export default function ManualPage() {
             <li>Publish 후 사이트 반영까지 <b>최대 1분</b> 정도 걸려요. 1분 뒤 새로고침해 보세요.</li>
           </List>
 
+          <H3>이미지 관련</H3>
+          <List>
+            <li>이미지 칸에 파일을 끌어다 놓거나 <b>Upload</b>를 눌러요.</li>
+            <li><b>JPG·PNG·WebP, 10MB 이하</b>만 올릴 수 있어요. 넘으면 빨간 경고가 뜨고 Publish가 막혀요.</li>
+            <li>사진이 크면 <a href="/compress" className="underline underline-offset-4">이미지 용량 줄이기</a>에서 줄인 뒤 올려 주세요. 가로 2000px, WebP로 바꿔 줘요.</li>
+            <li>
+              이미지 오른쪽 위 자르기 아이콘으로 <b>Crop</b>(잘라낼 영역)과 <b>Hotspot</b>(꼭 보여야 할 부분)을 정할 수 있어요. 사이트 썸네일이 정사각형·16:9 등으로 잘릴 때 이 기준을 써요.
+            </li>
+          </List>
+
           <H3>새 항목 만들기</H3>
           <P>목록 위쪽의 <b>＋</b> 버튼을 누르면 빈 편집 화면이 열려요. 내용을 채우고 Publish 하면 돼요.</P>
 
@@ -225,15 +235,6 @@ export default function ManualPage() {
             <li>Publish 후: 편집 화면 오른쪽 위 <b>⋯ → Review changes</b>(변경 기록)에서 이전 버전을 골라 <b>Restore</b> 하세요.</li>
           </List>
 
-          <H3>이미지 넣기</H3>
-          <List>
-            <li>이미지 칸에 파일을 끌어다 놓거나 <b>Upload</b>를 눌러요.</li>
-            <li><b>JPG·PNG·WebP, 10MB 이하</b>만 올릴 수 있어요. 넘으면 빨간 경고가 뜨고 Publish가 막혀요.</li>
-            <li>사진이 크면 <a href="/compress" className="underline underline-offset-4">이미지 용량 줄이기</a>에서 줄인 뒤 올려 주세요. 가로 2000px, WebP로 바꿔 줘요.</li>
-            <li>
-              이미지 오른쪽 위 자르기 아이콘으로 <b>Crop</b>(잘라낼 영역)과 <b>Hotspot</b>(꼭 보여야 할 부분)을 정할 수 있어요. 사이트 썸네일이 정사각형·16:9 등으로 잘릴 때 이 기준을 써요.
-            </li>
-          </List>
         </Section>
 
         {/* 03 */}
