@@ -146,7 +146,7 @@ export default function ManualPage() {
             className="group mt-8 flex max-w-xl items-center justify-between gap-4 bg-[var(--foreground)] px-5 py-4 text-[var(--background)] transition-opacity hover:opacity-80"
           >
             <span>
-              <span className="block text-sm font-semibold">관리자 페이지</span>
+              <span className="block text-sm font-semibold">관리자 페이지 바로가기</span>
               <span className="mt-1 block text-lg md:text-xl">ibd-lab-2027.vercel.app/studio</span>
             </span>
             <span aria-hidden className="text-2xl">↗</span>
