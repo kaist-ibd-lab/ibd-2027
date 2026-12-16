@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
+import { ArrowUpRight } from "../components/ArrowUpRight";
 
 /**
  * 웹사이트 관리자(Sanity Studio) 매뉴얼.
@@ -51,6 +52,15 @@ function Shot({ src, marks = [], caption }: { src: string; marks?: Mark[]; capti
       </div>
       {caption && <figcaption className="mt-2 text-sm text-[var(--muted)]">{caption}</figcaption>}
     </figure>
+  );
+}
+
+/** Studio 화면의 버튼 이름 (검은 배경에 반전 글자) */
+function Btn({ children }: { children: ReactNode }) {
+  return (
+    <span className="mx-0.5 inline-block rounded bg-[var(--foreground)] px-1.5 text-[0.85em] font-medium leading-snug whitespace-nowrap text-[var(--background)]">
+      {children}
+    </span>
   );
 }
 
@@ -158,7 +168,7 @@ export default function ManualPage() {
               <span className="block text-sm font-semibold">관리자 페이지 바로가기</span>
               <span className="mt-1 block text-lg md:text-xl">ibd-lab-2027.vercel.app/studio</span>
             </span>
-            <span aria-hidden className="text-2xl">↗</span>
+            <ArrowUpRight className="h-5 w-5 shrink-0" />
           </a>
           <nav className="mt-10 flex flex-wrap gap-x-5 gap-y-2 text-sm">
             {TOC.map(([id, label], i) => (
@@ -169,7 +179,7 @@ export default function ManualPage() {
             ))}
           </nav>
           <Note>
-            수정 후 오른쪽 아래 <b>Publish</b>를 누르면 약 1분 뒤 사이트에 반영돼요. Publish를 누르지 않으면 사이트는 바뀌지 않아요.
+            수정 후 오른쪽 아래 <Btn>Publish</Btn>를 누르면 약 1분 뒤 사이트에 반영돼요. Publish를 누르지 않으면 사이트는 바뀌지 않아요.
           </Note>
         </section>
 
@@ -179,7 +189,7 @@ export default function ManualPage() {
           <ol className="mb-4 list-decimal space-y-1.5 pl-5 text-base leading-relaxed">
             <li>
               <a href={STUDIO_URL} target="_blank" rel="noreferrer" className="underline underline-offset-4">
-                {STUDIO_URL}
+                {STUDIO_URL} <ArrowUpRight className="mr-1" />
               </a>{" "}
               에 접속해요.
             </li>
@@ -212,7 +222,7 @@ export default function ManualPage() {
               { l: 39.8, t: 8.6, w: 6.6, h: 4.4, n: 1 },
               { l: 87.2, t: 94, w: 7.9, h: 4.8, n: 2 },
             ]}
-            caption={<>① 내용을 고치면 노란 <b>Draft</b> 표시가 생겨요(아직 사이트에 안 보임). ② 오른쪽 아래 <b>Publish</b>를 눌러야 반영돼요.</>}
+            caption={<>① 내용을 고치면 노란 <b>Draft</b> 표시가 생겨요(아직 사이트에 안 보임). ② 오른쪽 아래 <Btn>Publish</Btn>를 눌러야 반영돼요.</>}
           />
           <List>
             <li>입력하는 즉시 자동 저장돼요. 따로 저장 버튼은 없어요.</li>
@@ -222,41 +232,42 @@ export default function ManualPage() {
 
           <H3>이미지 관련</H3>
           <List>
-            <li>이미지 칸에 파일을 끌어다 놓거나 <b>Upload</b>를 눌러요.</li>
+            <li>이미지 칸에 파일을 끌어다 놓거나 <Btn>Upload</Btn>를 눌러요.</li>
             <li><b>JPG·PNG·WebP, 10MB 이하</b>만 올릴 수 있어요. 넘으면 빨간 경고가 뜨고 Publish가 막혀요.</li>
-            <li>사진이 크면 <a href="/compress" className="underline underline-offset-4">이미지 용량 줄이기</a>에서 줄인 뒤 올려 주세요. 가로 2000px, WebP로 바꿔 줘요.</li>
+            <li>사진이 크면 <a href="/compress" className="underline underline-offset-4">이미지 용량 줄이기 <ArrowUpRight className="mr-1" /></a>에서 줄인 이미지를 올려 주세요. 가로 2000px, WebP로 바꿔 주세요.</li>
             <li>
               이미지 오른쪽 위 자르기 아이콘으로 <b>Crop</b>(잘라낼 영역)과 <b>Hotspot</b>(꼭 보여야 할 부분)을 정할 수 있어요. 사이트 썸네일이 정사각형·16:9 등으로 잘릴 때 이 기준을 써요.
             </li>
           </List>
 
           <H3>새 항목 만들기</H3>
-          <P>목록 위쪽의 <b>＋</b> 버튼을 누르면 빈 편집 화면이 열려요. 내용을 채우고 Publish 하면 돼요.</P>
+          <P>목록 위쪽의 <Btn>＋</Btn> 버튼을 누르면 빈 편집 화면이 열려요. 내용을 채우고 Publish 하면 돼요.</P>
 
           <H3>삭제하기</H3>
           <P>
-            편집 화면 오른쪽 아래 Publish 옆 <b>⋯ → Delete</b>. 사이트에서 바로 사라지니 신중하게 눌러 주세요. 잠깐 숨기기만 하려면 <b>⋯ → Unpublish</b>를 쓰면 돼요.
+            편집 화면 오른쪽 아래 Publish 옆 <Btn>⋯</Btn> → <Btn>Delete</Btn>. 사이트에서 바로 사라지니 신중하게 눌러 주세요. 잠깐 숨기기만 하려면 <Btn>⋯</Btn> → <Btn>Unpublish</Btn>를 쓰면 돼요.
           </P>
 
           <H3>실수했을 때 되돌리기</H3>
           <List>
-            <li>Publish 전: <b>⋯ → Discard changes</b>로 수정 전 상태로 돌아가요.</li>
-            <li>Publish 후: 편집 화면 오른쪽 위 <b>⋯ → Review changes</b>(변경 기록)에서 이전 버전을 골라 <b>Restore</b> 하세요.</li>
+            <li>Publish 전: <Btn>⋯</Btn> → <Btn>Discard changes</Btn>로 수정 전 상태로 돌아가요.</li>
+            <li>Publish 후: 편집 화면 오른쪽 위 <Btn>⋯</Btn> → <Btn>Review changes</Btn>(변경 기록)에서 이전 버전을 골라 <Btn>Restore</Btn> 하세요.</li>
           </List>
 
         </Section>
 
         {/* 03 */}
         <Section id="settings" no="03" title="Site Settings">
-          <P>사이트 전체에 한 번씩 쓰이는 문구를 모아둔 곳이에요. 문서가 하나뿐이라 새로 만들거나 지울 필요가 없어요.</P>
+          <P>사이트 전체에 한 번씩 쓰이는 문구를 모아둔 곳이에요.</P>
           <FieldTable
             head={["항목", "사이트에서"]}
             rows={[
-              ["Professor bio", "People 페이지 교수님 프로필 옆 소개글. 굵게·링크 가능"],
+              ["Professor bio", "People 페이지 교수님 프로필 옆 소개글"],
               ["Contact email", "Contact 페이지 Inquiries 메일 주소, 푸터 연락처"],
               ["Contact note", "Contact 페이지 메일 주소 아래 안내 문구"],
               ["Address", "Contact 페이지 Location, 푸터 주소"],
-              ["Research areas", "메인 두 번째 섹션의 연구 분야 목록. 드래그로 순서 변경"],
+              ["Research areas", "메인 두 번째 섹션의 연구 분야 목록. 위아래로 끌어 순서 변경"],
+              ["Research 소개글", "메인 Research areas 옆 문단"],
               ["Social links", "푸터 오른쪽 링크 목록. 위아래로 끌어 순서 변경"],
               ["○○ 페이지 상단 문구", "People, Projects, Publications, News, Contact 각 페이지 맨 위 큰 문장"],
             ]}
@@ -274,12 +285,12 @@ export default function ManualPage() {
           <P>메인 <b>Latest News</b>에 <b>가장 최근 소식 3개</b>가 자동으로 나와요.</P>
           <Pair>
             <Shot src="04.jpg" marks={[{ l: 57.9, t: 8.3, w: 3, h: 4.6 }]} caption="목록은 날짜 최신순. ＋ 버튼으로 새 소식 작성." />
-            <Shot src="05.jpg" marks={[{ l: 85.9, t: 65.8, w: 7.8, h: 5.4 }]} caption={<>새 소식은 제목 입력 후 Slug의 <b>Generate</b>를 꼭 눌러요.</>} />
+            <Shot src="05.jpg" marks={[{ l: 85.9, t: 65.8, w: 7.8, h: 5.4 }]} caption={<>새 소식은 제목 입력 후 Slug의 <Btn>Generate</Btn>를 꼭 눌러요.</>} />
           </Pair>
           <FieldTable
             rows={[
               [<>Title <span className="text-[#e5484d]">*</span></>, "제목. 메인 썸네일 위에 표시"],
-              [<>Slug <span className="text-[#e5484d]">*</span></>, <>팝업 주소용 이름. <b>Generate</b>로 제목에서 자동 생성. 비어 있으면 팝업이 열리지 않아요</>],
+              [<>Slug <span className="text-[#e5484d]">*</span></>, <>팝업 주소용 이름. <Btn>Generate</Btn>로 제목에서 자동 생성. 비어 있으면 팝업이 열리지 않아요</>],
               [<>Date <span className="text-[#e5484d]">*</span></>, "날짜. 새 소식을 만들면 오늘 날짜가 미리 채워져요. 지난 행사면 행사 날짜로 바꿔요. 메인·목록 정렬 기준"],
               [<>Thumbnail <span className="text-[#e5484d]">*</span></>, "썸네일 사진. 메인·News 목록에 표시"],
               [<>Body <span className="text-[#e5484d]">*</span></>, "본문. 팝업에 표시. 글, 굵게, 링크, 이미지 가능"],
@@ -325,15 +336,15 @@ export default function ManualPage() {
         {/* 06 */}
         <Section id="people" no="06" title="People">
           <P>
-            People 메뉴는 사이트의 그룹과 똑같이 나뉘어 있어요. 그룹을 열고 <b>왼쪽 점 6개(⠿)를 끌어서</b> 사이트에 나오는 순서를 바꿔요. 순서는 바로 저장되고 Publish는 필요 없어요.
+            People 메뉴는 사이트의 그룹과 똑같이 나뉘어 있어요. 그룹을 열고 <b>왼쪽 점 6개(⠿)를 잡고 위아래로 끌어 순서 변경</b>해요. 순서는 바로 저장되고 Publish는 필요 없어요.
           </P>
           <Pair>
             <Shot src="11.jpg" caption="Professor · Post-Doc · PhD/MS Students · PhD/MS Alumni. 맨 아래 All people은 전체 보기." />
-            <Shot src="12.jpg" marks={[{ l: 65.1, t: 15.8, w: 2.8, h: 36.5 }]} caption="점 6개를 잡고 위아래로 끌어 순서 변경." />
+            <Shot src="12.jpg" marks={[{ l: 65.1, t: 15.8, w: 2.8, h: 36.5 }]} caption="점 6개를 잡고 위아래로 끌어 순서 변경" />
           </Pair>
           <Pair>
             <Shot src="14.jpg" marks={[{ l: 40.6, t: 40.8, w: 24, h: 30.8 }]} caption="Roles는 여러 개 선택 가능. 체크한 그룹마다 사이트에 나와요." />
-            <Shot src="15.jpg" caption="Website / CV를 넣으면 이름 옆에 ↗가 붙고 클릭하면 이동해요." />
+            <Shot src="15.jpg" caption={<>Website / CV를 넣으면 이름 옆에 <ArrowUpRight className="mr-1" />가 붙고 클릭하면 이동해요.</>} />
           </Pair>
           <FieldTable
             rows={[
@@ -344,7 +355,7 @@ export default function ManualPage() {
               ["Research interests", "관심 분야 태그. Enter로 추가"],
               ["Current position", "졸업생만. 학위 대신 현재 소속을 보여줘요"],
               ["E-mail", "메일 주소"],
-              ["Website / CV", "개인 웹사이트·CV 주소. 교수님은 “Website ↗”로 표시"],
+              ["Website / CV", <>개인 웹사이트·CV 주소. 교수님은 “Website <ArrowUpRight className="mr-1" />”로 표시</>],
             ]}
           />
           <Note>
@@ -355,7 +366,7 @@ export default function ManualPage() {
         {/* 07 */}
         <Section id="publications" no="07" title="Publications">
           <P>
-            카테고리 4개로 나뉘어 있어요. 기본은 최신순이고, 점 6개를 끌어서 순서를 바꿀 수 있어요.
+            카테고리 4개로 나뉘어 있어요. 기본은 최신순이고, 점 6개를 잡고 위아래로 끌어 순서 변경할 수 있어요.
           </P>
           <Shot
             src="16.jpg"
@@ -363,7 +374,7 @@ export default function ManualPage() {
               { l: 33.1, t: 13.8, w: 30.4, h: 20.8, n: 1 },
               { l: 65.1, t: 16, w: 2.8, h: 82, n: 2 },
             ]}
-            caption="① 카테고리를 고르고 ② 점 6개로 순서 변경. 메인에는 Refereed Journals 맨 위 5편이 나와요."
+            caption="① 카테고리를 고르고 ② 점 6개를 잡고 위아래로 끌어 순서 변경. 메인에는 Refereed Journals 맨 위 5편이 나와요."
           />
           <Shot
             src="18.jpg"
@@ -374,7 +385,7 @@ export default function ManualPage() {
             rows={[
               [<>Category <span className="text-[#e5484d]">*</span></>, "4개 중 하나. 바꾸면 해당 카테고리 목록으로 옮겨가요"],
               [<>Citation <span className="text-[#e5484d]">*</span></>, <><b>사이트에 표시되는 인용문.</b> 저자, 연도, 제목, 학술지, 권호, 지수까지 한 문장으로</>],
-              ["Link / DOI", "인용문 끝 버튼. doi.org 주소면 “DOI ↗”, 아니면 “Link ↗”"],
+              ["Link / DOI", <>인용문 끝 버튼. doi.org 주소면 “DOI <ArrowUpRight className="mr-1" />”, 아니면 “Link <ArrowUpRight className="mr-1" />”</>],
               [<>Year <span className="text-[#e5484d]">*</span></>, "발행 연도. Studio 목록 표시·정렬용 (사이트에는 안 보여요)"],
             ]}
           />

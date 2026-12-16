@@ -47,6 +47,7 @@ export type Publication = {
 
 export type SiteSettings = {
   researchAreas?: string[];
+  researchIntro?: string;
   contactEmail?: string;
   peopleIntro?: string;
   projectsIntro?: string;

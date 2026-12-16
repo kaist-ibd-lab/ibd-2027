@@ -45,6 +45,13 @@ export const siteSettings = defineType({
       type: "array",
       of: [defineArrayMember({ type: "string" })],
     }),
+    defineField({
+      name: "researchIntro",
+      title: "Research 소개글",
+      description: "메인 Research areas 옆 문단",
+      type: "text",
+      rows: 8,
+    }),
     defineField({ name: "socialLinks", title: "Social links", type: "array", of: [linkItem] }),
 
     // 페이지 상단 소개 문구 (한 줄, 비워 두면 기본 문구가 보여요)

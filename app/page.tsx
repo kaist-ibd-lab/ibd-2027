@@ -8,6 +8,7 @@ import { ColorTransitionSection } from "./components/ColorTransitionSection";
 import { HeroDrawing } from "./components/HeroDrawing";
 import { DefaultThumbnail } from "./components/DefaultThumbnail";
 import { sanityFetch } from "@/sanity/lib/client";
+import { DEFAULT_SETTINGS } from "@/sanity/lib/settings";
 import { urlFor } from "@/sanity/lib/image";
 import { latestPostsQuery, latestPublicationsQuery, selectedProjectsQuery, siteSettingsQuery } from "@/sanity/lib/queries";
 import type { Post, Publication, Research, SiteSettings } from "@/sanity/lib/types";
@@ -32,6 +33,7 @@ export default async function Home() {
     sanityFetch<Publication[]>(latestPublicationsQuery, []),
   ]);
   const researchAreas = settings?.researchAreas?.length ? settings.researchAreas : defaultResearchAreas;
+  const researchIntro = settings?.researchIntro?.trim() || DEFAULT_SETTINGS.researchIntro;
 
   return (
     <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)] transition-colors duration-700 ease-out">
@@ -94,22 +96,7 @@ export default async function Home() {
             </FadeInStagger>
             <div className="md:col-span-2 md:self-end text-lg font-semibold">
               <FadeIn>
-                <p className="leading-snug">
-                  We focus on the Computational Design research field that aims
-                  to explore ways of juxtaposing computational approaches and
-                  applications with professional practice and theory in design.
-                  Therefore, the researchers are investigating to make the
-                  design environment more intelligent and easy to use through
-                  applying computational approaches such as artificial
-                  intelligence (AI) and human-computer interaction (HCI) on the
-                  basis of three related foundation fields: cognitive science,
-                  mathematics, and design theory. These explorations result in
-                  computer-based frameworks or systems contributing to the
-                  enhancement of calculability using algorithmic and/or
-                  heuristic computational methods. In other words, the IBD
-                  research focus is on &apos;computational culture&apos; as an
-                  extension of computational design.
-                </p>
+                <p className="leading-snug">{researchIntro}</p>
               </FadeIn>
             </div>
           </div>
