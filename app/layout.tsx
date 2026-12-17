@@ -13,11 +13,11 @@ const geistMono = Geist_Mono({
 });
 
 // 링크 미리보기 이미지 (app/og/site/route.tsx). 메신저 캐시를 피하려면 v 숫자를 올려요
-const OG_IMAGE = { url: "/og/site?v=3", width: 1200, height: 630, alt: "IBD Lab, KAIST" };
+const OG_IMAGE = { url: "/og/site?v=3", width: 1200, height: 630, alt: "IBD Lab | KAIST GSCT" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://ibd-lab-2027.vercel.app"),
-  title: "IBD Lab, KAIST",
+  title: "IBD Lab | KAIST GSCT",
   description: "Information Based Design Lab at KAIST GSCT",
   // 탭 아이콘: 밝은 테마는 검정 로고, 다크 모드는 흰 로고 (배경 투명)
   icons: {
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   keywords: ["design", "information", "data visualization", "research", "lab"],
   authors: [{ name: "IBD Lab" }],
   openGraph: {
-    title: "IBD Lab, KAIST",
+    title: "IBD Lab | KAIST GSCT",
     description: "Information Based Design Lab at KAIST GSCT",
     type: "website",
     images: [OG_IMAGE],
