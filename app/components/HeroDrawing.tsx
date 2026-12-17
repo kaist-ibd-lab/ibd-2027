@@ -13,7 +13,7 @@ const CYCLE = 12; // 한 번 그렸다 지우는 데 걸리는 시간(초)
 const DRAW = 1.6; // 선 하나가 그려지는 시간
 const ERASE = 1.2; // 선 하나가 지워지는 시간
 const ERASE_START = 7.2; // 지우기 시작 시점
-const SPEED = 1.5; // 전체 재생 속도 배율 (클수록 빠름)
+const SPEED = 2.2; // 전체 재생 속도 배율 (클수록 빠름)
 
 type Line = { x1: string; y1: string; x2: string; y2: string; dashed?: boolean };
 /** r: % 문자열, 또는 { w } = 화면 폭 대비 비율(기준선에 정확히 닿게 할 때) */
